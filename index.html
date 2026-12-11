@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Calm Capsule — For Raima Rahman</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display, Lora, Noto Serif Bengali & Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        roseCanvas: '#FFF1F6',
+                        roseBlush: '#FCE3EC',
+                        roseCream: '#FFFAFC',
+                        rosePrimary: '#D96588',
+                        roseDeep: '#B34366',
+                        roseGold: '#E8A5B8',
+                        plumDark: '#472132',
+                        plumSoft: '#7A495E'
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', '"Noto Serif Bengali"', 'serif'],
+                        lora: ['"Lora"', '"Hind Siliguri"', 'serif'],
+                        sans: ['"Hind Siliguri"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #FFF1F6;
+            background-image: 
+                radial-gradient(circle at 12% 14%, rgba(252, 227, 236, 0.95) 0%, transparent 48%),
+                radial-gradient(circle at 88% 22%, rgba(232, 165, 184, 0.38) 0%, transparent 52%),
+                radial-gradient(circle at 50% 88%, rgba(255, 250, 252, 0.95) 0%, transparent 55%),
+                linear-gradient(155deg, #FFF1F6 0%, #FCE3EC 52%, #FFFAFC 100%);
+            color: #472132;
+            font-family: 'Hind Siliguri', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-serif-display {
+            font-family: 'Playfair Display', 'Noto Serif Bengali', serif;
+        }
+
+        .font-literary {
+            font-family: 'Lora', 'Hind Siliguri', serif;
+        }
+
+        /* Rose-Pink Frosted Glass Surface */
+        .rose-glass {
+            background: rgba(255, 250, 252, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(232, 165, 184, 0.6);
+            box-shadow: 
+                0 22px 50px -15px rgba(179, 67, 102, 0.16),
+                inset 0 1px 2px rgba(255, 255, 255, 0.96);
+        }
+
+        /* Chapter Entrance Animation */
+        @keyframes chapterFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.988);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .chapter-active {
+            display: block;
+            animation: chapterFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .chapter-hidden {
+            display: none;
+        }
+
+        /* Hide Scrollbar on Top Pill Bar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Guided Breathing Orb */
+        #breathe-orb {
+            transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
+            background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FCE3EC 48%, #E8A5B8 82%, #D96588 100%);
+            box-shadow: 0 10px 35px rgba(217, 101, 136, 0.28), inset 0 0 20px rgba(255, 255, 255, 0.85);
+        }
+
+        .orb-inhale {
+            transform: scale(1.45);
+            box-shadow: 0 15px 60px rgba(217, 101, 136, 0.45), 0 0 95px rgba(232, 165, 184, 0.65), inset 0 0 28px rgba(255, 255, 255, 0.95) !important;
+        }
+
+        .orb-hold {
+            transform: scale(1.45);
+            box-shadow: 0 18px 65px rgba(179, 67, 102, 0.48), 0 0 105px rgba(252, 227, 236, 0.9), inset 0 0 30px rgba(255, 255, 255, 1) !important;
+        }
+
+        .orb-exhale {
+            transform: scale(1.0);
+            box-shadow: 0 10px 30px rgba(217, 101, 136, 0.24), inset 0 0 18px rgba(255, 255, 255, 0.8) !important;
+        }
+
+        /* 3D Animated Envelope Cards (Chapter 4) */
+        .envelope-card {
+            position: relative;
+            background: linear-gradient(160deg, #FFFAFC 0%, #FCE3EC 100%);
+            border: 1.5px solid rgba(217, 101, 136, 0.35);
+            transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+            overflow: hidden;
+            perspective: 900px;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: linear-gradient(180deg, rgba(232, 165, 184, 0.46), rgba(252, 227, 236, 0.2));
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-bottom: 1px solid rgba(217, 101, 136, 0.25);
+            pointer-events: none;
+        }
+
+        .envelope-card:hover {
+            transform: translateY(-4px);
+            border-color: #D96588;
+            box-shadow: 0 16px 34px -10px rgba(179, 67, 102, 0.24);
+        }
+
+        .envelope-card:hover .envelope-flap,
+        .envelope-card.is-opened .envelope-flap {
+            transform: rotateX(165deg);
+        }
+
+        .wax-seal-rose {
+            background: radial-gradient(circle at 30% 30%, #F5A8BF, #D96588 65%, #B34366 100%);
+            box-shadow: 0 4px 12px rgba(179, 67, 102, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(255, 250, 252, 0.9);
+        }
+
+        /* 3D Flip Cards (Chapter 5) */
+        .flip-container {
+            perspective: 1100px;
+            height: 225px;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.34, 1.35, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-container.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.35rem;
+        }
+
+        .flip-front {
+            background: linear-gradient(145deg, #FFFFFF, #FCE3EC);
+            border: 1.5px solid rgba(232, 165, 184, 0.65);
+            box-shadow: 0 10px 25px -8px rgba(179, 67, 102, 0.14);
+        }
+
+        .flip-back {
+            background: linear-gradient(145deg, #D96588, #B34366);
+            color: #FFFAFC;
+            transform: rotateY(180deg);
+            box-shadow: 0 14px 30px -8px rgba(179, 67, 102, 0.35);
+        }
+
+        /* Medical Rx Prescription Pad (Chapter 6) */
+        .rx-pad {
+            background-color: #FFFDFD;
+            background-image: 
+                linear-gradient(to right, rgba(217, 101, 136, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(232, 165, 184, 0.22) 1px, transparent 1px);
+            background-size: 36px 100%, 100% 2.4rem;
+            border: 1.5px solid rgba(217, 101, 136, 0.45);
+            box-shadow: 0 18px 40px -12px rgba(179, 67, 102, 0.18);
+        }
+
+        /* Stationery Sheet for Multi-Letter Modal & Closing Letter */
+        .stationery-sheet {
+            background-color: #FFFDFD;
+            background-image: 
+                radial-gradient(circle at top right, rgba(252, 227, 236, 0.68), transparent 55%),
+                linear-gradient(to bottom, rgba(232, 165, 184, 0.22) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 2.2rem;
+        }
+
+        /* Nameplate Shimmer */
+        @keyframes badgeShimmer {
+            0% { box-shadow: 0 0 0 0 rgba(217, 101, 136, 0.55); }
+            70% { box-shadow: 0 0 0 14px rgba(217, 101, 136, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 101, 136, 0); }
+        }
+
+        .badge-manifested {
+            animation: badgeShimmer 1.8s infinite;
+        }
+
+        /* Gentle Fade */
+        @keyframes softFade {
+            0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-soft-fade {
+            animation: softFade 0.45s ease-out forwards;
+        }
+
+        /* Celebratory Petal Burst */
+        @keyframes petalCelebration {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-380px) scale(1.25) rotate(28deg);
+                opacity: 0;
+            }
+        }
+        .floating-celebration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: petalCelebration 3.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-roseGold/40 selection:text-roseDeep">
+
+    <!-- Background Canvas: Floating Soft Rose Petals & Rose-Gold Sparkles -->
+    <canvas id="pink-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Sticky Header with Name Customizer & 3-Mode Ambient Soundscape Switcher -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FFF1F6]/90 border-b border-roseGold/45 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2">
+            
+            <!-- Brand Title -->
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rosePrimary shadow-[0_0_10px_#D96588] animate-pulse"></span>
+                <div>
+                    <span class="font-serif-display text-base sm:text-lg font-bold text-plumDark block leading-none">
+                        The Calm Capsule
+                    </span>
+                    <span class="font-literary italic text-[11px] text-roseDeep tracking-wide">
+                        For <span class="dynamic-name">Raima Rahman</span> • একটি শান্তির ক্যাপসুল
+                    </span>
+                </div>
+            </div>
+
+            <!-- Action Controls: Name Edit & 3 Ambient Tones Switcher -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button id="open-name-modal-btn" type="button" class="text-xs px-3 py-1.5 rounded-full border border-roseGold bg-white/85 hover:bg-white text-plumDark font-medium transition flex items-center gap-1 shadow-sm" title="Edit Name">
+                    <span>✍️</span>
+                    <span class="dynamic-name">Raima Rahman</span>
+                </button>
+
+                <!-- 3 Ambient Soundscape Selector -->
+                <div class="inline-flex items-center rounded-full bg-white/85 border border-roseGold/70 p-0.5 shadow-sm" role="group" aria-label="Ambient Soundscapes">
+                    <button type="button" data-sound="romantic" class="sound-mode-btn text-[11px] sm:text-xs px-2.5 py-1 rounded-full font-medium text-plumSoft hover:text-roseDeep transition">
+                        🎹 Romantic
+                    </button>
+                    <button type="button" data-sound="rainy" class="sound-mode-btn text-[11px] sm:text-xs px-2.5 py-1 rounded-full font-medium text-plumSoft hover:text-roseDeep transition">
+                        🌧️ Rainy
+                    </button>
+                    <button type="button" data-sound="lullaby" class="sound-mode-btn text-[11px] sm:text-xs px-2.5 py-1 rounded-full font-medium text-plumSoft hover:text-roseDeep transition">
+                        🎶 Song
+                    </button>
+                    <button type="button" id="sound-mute-btn" class="hidden text-[11px] sm:text-xs px-2.5 py-1 rounded-full font-semibold bg-plumDark text-white transition">
+                        Mute
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journey Progress Bar + 9-Chapter Scrollable Navigator -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-2.5 space-y-2">
+            <div class="flex items-center gap-3">
+                <div class="flex-1 h-1.5 rounded-full bg-roseGold/35 overflow-hidden">
+                    <div id="overall-progress-bar" class="h-full rounded-full bg-gradient-to-r from-roseGold via-rosePrimary to-roseDeep transition-all duration-500" style="width: 11.11%;"></div>
+                </div>
+                <span id="chapter-fraction-label" class="text-[11px] font-semibold text-roseDeep shrink-0">
+                    Chapter 1 / 9
+                </span>
+            </div>
+
+            <!-- Horizontal Scrollable 9-Chapter Pills -->
+            <nav id="chapter-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Chapters">
+                <button type="button" data-step="1" class="chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition border border-rosePrimary bg-rosePrimary text-white shadow-sm">
+                    1. The Sanctuary
+                </button>
+                <button type="button" data-step="2" class="chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-roseGold/50 bg-white/75 text-plumSoft hover:bg-roseBlush">
+                    2. Breathe With Me
+                </button>
+                <button type="button" data-step="3" class="chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-roseGold/50 bg-white/75 text-plumSoft hover:bg-roseBlush">
+                    3. The Apron Dream
+                </button>
+                <button type="button" data-step="4" class="chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-roseGold/50 bg-white/75 text-plumSoft hover:bg-roseBlush">
+                    4. Secret Envelopes (15)
+                </button>
+                <button type="button" data-step="5" class="chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-roseGold/50 bg-white/75 text-plumSoft hover:bg-roseBlush">
+                    5. Quiet Strengths (10)
+                </button>
+                <button type="button" data-step="6" class="chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-roseGold/50 bg-white/75 text-plumSoft hover:bg-roseBlush">
+                    6. Calm Prescription
+                </button>
+                <button type="button" data-step="7" class="chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-roseGold/50 bg-white/75 text-plumSoft hover:bg-roseBlush">
+                    7. Pocket Courage (26)
+                </button>
+                <button type="button" data-step="8" class="chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-roseGold/50 bg-white/75 text-plumSoft hover:bg-roseBlush">
+                    8. After-Exam Dreams
+                </button>
+                <button type="button" data-step="9" class="chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-roseGold/50 bg-white/75 text-plumSoft hover:bg-roseBlush">
+                    9. Appreciation & Promise
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main 9-Chapter Interactive Stage -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-7 sm:py-10 min-h-[calc(100vh-135px)] flex flex-col justify-center">
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 1 / 9: THE SANCTUARY                              -->
+        <!-- ========================================================= -->
+        <section id="chapter-1" class="chapter-active">
+            <div class="rose-glass rounded-[2rem] p-7 sm:p-12 text-center space-y-6 relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-roseBlush border border-roseGold text-roseDeep text-xs sm:text-sm font-medium">
+                    <span>🌸</span>
+                    <span>Chapter 1 of 9 • The Sanctuary</span>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-literary italic text-base sm:text-lg text-rosePrimary">
+                        Leave the textbooks at the door for a few minutes...
+                    </p>
+                    <h1 class="text-3xl sm:text-5xl font-bold text-plumDark leading-snug">
+                        Welcome to your quiet place, <span class="dynamic-name text-roseDeep underline decoration-roseGold/80 decoration-wavy underline-offset-8">Raima Rahman</span>
+                    </h1>
+                </div>
+
+                <div class="max-w-2xl mx-auto space-y-4 text-base sm:text-lg text-plumSoft leading-relaxed">
+                    <p>
+                        বইয়ের পাতা, মডেল টেস্ট আর রাতজাগা পরিশ্রমের কোলাহল থেকে কয়েক মিনিটের জন্য নিজেকে ছুটি দাও। This little rose-pink sanctuary was built just for you—so your tired mind can breathe, soften, and feel held before your big medical admission exam.
+                    </p>
+                    <p class="font-literary italic text-roseDeep text-base sm:text-lg bg-roseBlush/65 p-5 rounded-2xl border border-roseGold/60">
+                        “No timers, no syllabus, no pressure here—just 9 gentle chapters celebrating how far you have come and how deeply you are believed in.”
+                    </p>
+                </div>
+
+                <div class="pt-3 flex flex-col items-center gap-2.5">
+                    <button type="button" data-goto="2" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-rosePrimary to-roseDeep text-white font-semibold text-base sm:text-lg shadow-[0_12px_28px_rgba(179,67,102,0.3)] hover:shadow-[0_16px_36px_rgba(179,67,102,0.42)] transition-all duration-300 active:scale-95">
+                        <span>Step Inside Your Capsule →</span>
+                    </button>
+                    <span class="text-xs text-plumSoft/85">Tip: Pick a calming tone (Romantic, Rainy, or Song) at the top bar</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 2 / 9: BREATHE WITH ME                            -->
+        <!-- ========================================================= -->
+        <section id="chapter-2" class="chapter-hidden">
+            <div class="rose-glass rounded-[2rem] p-7 sm:p-11 text-center space-y-6">
+                <div class="space-y-1.5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-roseBlush border border-roseGold text-roseDeep text-xs font-medium">
+                        Chapter 2 of 9 • Breathe With Me
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-plumDark pt-1">
+                        Slow Down & Breathe With Me
+                    </h2>
+                    <p id="breathe-subtitle" class="text-sm sm:text-base text-plumSoft max-w-lg mx-auto">
+                        চোখ দুটো একটু নরম করো, <span class="dynamic-name font-semibold text-roseDeep">Raima Rahman</span>. Follow the soft rose-pink orb as it expands and settles—letting every ounce of exam tension melt away.
+                    </p>
+                </div>
+
+                <!-- Guided 4-4-4 Breathing Orb -->
+                <div class="relative flex items-center justify-center h-60 sm:h-64 my-2">
+                    <div class="absolute w-52 h-52 sm:w-56 sm:h-56 rounded-full border border-dashed border-rosePrimary/35 animate-[spin_40s_linear_infinite] pointer-events-none"></div>
+                    <div class="absolute w-44 h-44 sm:w-48 sm:h-48 rounded-full border border-roseGold/50 pointer-events-none"></div>
+
+                    <div id="breathe-orb" class="w-32 h-32 sm:w-36 sm:h-36 rounded-full flex flex-col items-center justify-center p-4 text-center">
+                        <span id="breathe-instruction" class="font-serif-display text-base sm:text-lg font-bold text-plumDark leading-tight">
+                            Ready?
+                        </span>
+                        <span id="breathe-timer" class="text-xs text-roseDeep mt-1 font-semibold">
+                            4-4-4 Rhythm
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button id="breathe-start-btn" type="button" class="px-7 py-3 rounded-full bg-gradient-to-r from-rosePrimary to-roseDeep text-white font-semibold text-sm sm:text-base shadow-md hover:opacity-95 transition active:scale-95">
+                            Begin 4 Calming Cycles 🌸
+                        </button>
+                        <button id="breathe-stop-btn" type="button" class="hidden px-5 py-3 rounded-full bg-roseBlush hover:bg-roseGold/40 text-plumDark border border-roseGold font-medium text-sm transition">
+                            Pause
+                        </button>
+                    </div>
+                    <p id="breathe-status-msg" class="text-xs sm:text-sm text-roseDeep font-medium min-h-[20px]">
+                        4 gentle cycles • শ্বাস নাও, ধরে রাখো, ধীরে ছেড়ে দাও
+                    </p>
+                </div>
+
+                <!-- Chapter Navigation Footer -->
+                <div class="pt-4 border-t border-roseGold/40 flex items-center justify-between">
+                    <button type="button" data-goto="1" class="text-xs sm:text-sm text-plumSoft hover:text-roseDeep font-medium transition">
+                        ← Previous Chapter
+                    </button>
+                    <button type="button" data-goto="3" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-roseBlush hover:bg-rosePrimary hover:text-white border border-rosePrimary/50 text-roseDeep text-xs sm:text-sm font-semibold transition">
+                        <span>Next: The Apron Dream →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 3 / 9: THE APRON DREAM                            -->
+        <!-- ========================================================= -->
+        <section id="chapter-3" class="chapter-hidden">
+            <div class="rose-glass rounded-[2rem] p-7 sm:p-11 text-center space-y-6">
+                <div class="space-y-1.5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-roseBlush border border-roseGold text-roseDeep text-xs font-medium">
+                        Chapter 3 of 9 • The Apron Dream
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-plumDark pt-1">
+                        The White Coat & Stethoscope
+                    </h2>
+                    <p class="text-sm sm:text-base text-plumSoft max-w-lg mx-auto">
+                        প্রতিটি রাতজাগা অধ্যায় আর নীরব ত্যাগ তোমাকে এই সাদা অ্যাপ্রনটির আরও কাছে নিয়ে যাচ্ছে।
+                    </p>
+                </div>
+
+                <!-- Custom Illustrated Pastel Rose-Pink & White Medical Coat + Stethoscope -->
+                <div class="max-w-sm mx-auto bg-gradient-to-b from-white to-roseBlush/75 rounded-3xl p-6 border-2 border-roseGold/70 shadow-inner relative">
+                    <svg viewBox="0 0 260 250" class="w-48 h-48 sm:w-56 sm:h-56 mx-auto drop-shadow-sm" aria-label="Doctor Coat and Stethoscope Illustration">
+                        <!-- Inner Pink Scrub Top -->
+                        <path d="M96 36 L130 84 L164 36 L178 215 L82 215 Z" fill="#F8C6D6" stroke="#7A495E" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M104 38 L130 82 L156 38" fill="none" stroke="#7A495E" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <!-- White Medical Coat Left & Right Panels + Sleeves -->
+                        <path d="M96 36 L52 62 L28 175 L54 182 L74 105 L70 218 L124 218 L124 82 Z" fill="#FFFFFF" stroke="#5A3344" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M164 36 L208 62 L232 175 L206 182 L186 105 L190 218 L136 218 L136 82 Z" fill="#FFFFFF" stroke="#5A3344" stroke-width="2.4" stroke-linejoin="round"/>
+
+                        <!-- Coat Lapels -->
+                        <path d="M96 36 L112 96 L124 82" fill="#FFF5F8" stroke="#5A3344" stroke-width="2"/>
+                        <path d="M164 36 L148 96 L136 82" fill="#FFF5F8" stroke="#5A3344" stroke-width="2"/>
+
+                        <!-- Sleeve Cuffs -->
+                        <line x1="32" y1="160" x2="58" y2="167" stroke="#5A3344" stroke-width="2"/>
+                        <line x1="228" y1="160" x2="202" y2="167" stroke="#5A3344" stroke-width="2"/>
+
+                        <!-- Left & Right Pockets with Rose Pink Trim -->
+                        <rect x="81" y="148" width="32" height="36" rx="4" fill="#FFFFFF" stroke="#5A3344" stroke-width="2"/>
+                        <rect x="81" y="148" width="32" height="9" rx="2" fill="#F8C6D6" stroke="#5A3344" stroke-width="1.8"/>
+
+                        <rect x="147" y="148" width="32" height="36" rx="4" fill="#FFFFFF" stroke="#5A3344" stroke-width="2"/>
+                        <rect x="147" y="148" width="32" height="9" rx="2" fill="#F8C6D6" stroke="#5A3344" stroke-width="1.8"/>
+
+                        <!-- Stethoscope Tubing -->
+                        <path d="M104 36 C82 52, 82 95, 82 115" fill="none" stroke="#3D222E" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M156 36 C178 52, 178 82, 166 95" fill="none" stroke="#3D222E" stroke-width="4.5" stroke-linecap="round"/>
+                        
+                        <!-- Stethoscope Binaurals -->
+                        <path d="M166 95 C154 95, 148 115, 154 134" fill="none" stroke="#3D222E" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M166 95 C178 95, 184 115, 178 134" fill="none" stroke="#3D222E" stroke-width="3.2" stroke-linecap="round"/>
+                        <circle cx="154" cy="136" r="4" fill="#D96588"/>
+                        <circle cx="178" cy="136" r="4" fill="#D96588"/>
+
+                        <!-- Stethoscope Diaphragm -->
+                        <circle cx="82" cy="122" r="13" fill="#F8C6D6" stroke="#3D222E" stroke-width="3"/>
+                        <circle cx="82" cy="122" r="6" fill="#FFFFFF" stroke="#3D222E" stroke-width="2"/>
+                    </svg>
+
+                    <!-- Interactive Nameplate Badge -->
+                    <div id="coat-nameplate" class="mt-2 inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white border border-roseGold text-plumSoft text-xs sm:text-sm font-semibold shadow-sm transition-all duration-500">
+                        <span>🩺</span>
+                        <span>Dr. <span class="dynamic-name">Raima Rahman</span></span>
+                    </div>
+
+                    <div class="mt-4 space-y-1">
+                        <p class="font-literary italic text-lg sm:text-xl font-semibold text-roseDeep">
+                            “The apron awaits its owner.”
+                        </p>
+                        <p class="text-xs sm:text-sm text-plumSoft">
+                            প্রতিটি রাতজাগা পরিশ্রমের ঠিকানা।
+                        </p>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <button id="manifest-coat-btn" type="button" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-rosePrimary to-roseDeep text-white font-semibold text-sm sm:text-base shadow-md hover:opacity-95 transition active:scale-95">
+                        <span>Pin Your Name ✨</span>
+                    </button>
+                    <p id="manifest-feedback" class="text-xs sm:text-sm text-roseDeep font-medium min-h-[20px]"></p>
+                </div>
+
+                <!-- Chapter Navigation Footer -->
+                <div class="pt-4 border-t border-roseGold/40 flex items-center justify-between">
+                    <button type="button" data-goto="2" class="text-xs sm:text-sm text-plumSoft hover:text-roseDeep font-medium transition">
+                        ← Previous Chapter
+                    </button>
+                    <button type="button" data-goto="4" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-roseBlush hover:bg-rosePrimary hover:text-white border border-rosePrimary/50 text-roseDeep text-xs sm:text-sm font-semibold transition">
+                        <span>Next: 15 Secret Envelopes →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 4 / 9: 15 SECRET ENVELOPES (MULTIPLE LETTERS EACH)-->
+        <!-- ========================================================= -->
+        <section id="chapter-4" class="chapter-hidden">
+            <div class="rose-glass rounded-[2rem] p-6 sm:p-10 space-y-6">
+                <div class="text-center space-y-1.5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-roseBlush border border-roseGold text-roseDeep text-xs font-medium">
+                        Chapter 4 of 9 • 15 Open When... Envelopes
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-plumDark pt-1">
+                        Open When You Need Me Most
+                    </h2>
+                    <p class="text-sm sm:text-base text-plumSoft max-w-xl mx-auto">
+                        15 envelopes tucked away for every emotional moment—and <strong>each envelope holds multiple full letters</strong> inside. Tap any envelope to open its stack of letters.
+                    </p>
+                    <p id="envelope-counter-text" class="text-xs font-semibold text-roseDeep">
+                        Opened: 0 / 15 Envelopes
+                    </p>
+                </div>
+
+                <!-- 15 Interactive Envelopes Grid -->
+                <div id="envelopes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- Rendered dynamically via JS from the 15-envelope multi-letter dataset -->
+                </div>
+
+                <!-- Chapter Navigation Footer -->
+                <div class="pt-4 border-t border-roseGold/40 flex items-center justify-between">
+                    <button type="button" data-goto="3" class="text-xs sm:text-sm text-plumSoft hover:text-roseDeep font-medium transition">
+                        ← Previous Chapter
+                    </button>
+                    <button type="button" data-goto="5" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-roseBlush hover:bg-rosePrimary hover:text-white border border-rosePrimary/50 text-roseDeep text-xs sm:text-sm font-semibold transition">
+                        <span>Next: Your Quiet Strengths →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 5 / 9: 10 QUIET STRENGTHS FLIP CARDS              -->
+        <!-- ========================================================= -->
+        <section id="chapter-5" class="chapter-hidden">
+            <div class="rose-glass rounded-[2rem] p-6 sm:p-10 space-y-6">
+                <div class="text-center space-y-1.5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-roseBlush border border-roseGold text-roseDeep text-xs font-medium">
+                        Chapter 5 of 9 • 10 Reasons I Believe In You
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-plumDark pt-1">
+                        Your 10 Quiet Strengths
+                    </h2>
+                    <p class="text-sm sm:text-base text-plumSoft max-w-lg mx-auto">
+                        Whenever self-doubt creeps in, tap any card to flip it over and see what I admire in you every single day, <span class="dynamic-name font-semibold text-roseDeep">Raima Rahman</span>.
+                    </p>
+                </div>
+
+                <!-- 10 Interactive 3D Flip Cards Grid -->
+                <div id="strength-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Chapter Navigation Footer -->
+                <div class="pt-4 border-t border-roseGold/40 flex items-center justify-between">
+                    <button type="button" data-goto="4" class="text-xs sm:text-sm text-plumSoft hover:text-roseDeep font-medium transition">
+                        ← Previous Chapter
+                    </button>
+                    <button type="button" data-goto="6" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-roseBlush hover:bg-rosePrimary hover:text-white border border-rosePrimary/50 text-roseDeep text-xs sm:text-sm font-semibold transition">
+                        <span>Next: The Calm Prescription →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 6 / 9: THE CALM PRESCRIPTION (Rx PAD)             -->
+        <!-- ========================================================= -->
+        <section id="chapter-6" class="chapter-hidden">
+            <div class="rose-glass rounded-[2rem] p-6 sm:p-10 space-y-6">
+                <div class="text-center space-y-1.5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-roseBlush border border-roseGold text-roseDeep text-xs font-medium">
+                        Chapter 6 of 9 • A Doctor’s Prescription for Calm
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-plumDark pt-1">
+                        Your Gentle Calm Prescription
+                    </h2>
+                    <p class="text-sm sm:text-base text-plumSoft">
+                        Check off each restorative dose right now and watch your Calm & Relief Score rise to 100%
+                    </p>
+                </div>
+
+                <!-- Medical Rx Prescription Pad -->
+                <div class="rx-pad rounded-3xl p-5 sm:p-8 max-w-xl mx-auto space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-roseGold/60 pb-4">
+                        <div>
+                            <span class="font-serif-display text-3xl font-bold text-roseDeep italic">℞</span>
+                            <span class="ml-2 font-serif-display font-bold text-plumDark text-base sm:text-lg">
+                                For Future Dr. <span class="dynamic-name text-roseDeep">Raima Rahman</span>
+                            </span>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-roseBlush text-roseDeep font-semibold">
+                            Dose: Unlimited Care 💗
+                        </span>
+                    </div>
+
+                    <!-- Live Calm & Relief Score Meter -->
+                    <div class="bg-roseBlush/60 rounded-2xl p-3.5 border border-roseGold/50 space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-bold text-plumDark">
+                            <span>Calm & Relief Score</span>
+                            <span id="relief-score-text" class="text-roseDeep">0% Relief</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-white overflow-hidden border border-roseGold/50">
+                            <div id="relief-meter-bar" class="h-full rounded-full bg-gradient-to-r from-roseGold via-rosePrimary to-roseDeep transition-all duration-500" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- 6 Interactive Self-Care Checkboxes -->
+                    <div class="space-y-2.5" id="rx-checklist">
+                        <label class="rx-item flex items-center gap-3 p-3 rounded-xl bg-white/90 hover:bg-roseBlush/45 border border-roseGold/50 cursor-pointer transition">
+                            <input type="checkbox" class="rx-checkbox w-5 h-5 accent-[#D96588] rounded cursor-pointer">
+                            <span class="text-sm sm:text-base text-plumDark font-medium">1. Drink 1 full glass of cool or lukewarm water slowly (এক গ্লাস পানি খাও)</span>
+                        </label>
+
+                        <label class="rx-item flex items-center gap-3 p-3 rounded-xl bg-white/90 hover:bg-roseBlush/45 border border-roseGold/50 cursor-pointer transition">
+                            <input type="checkbox" class="rx-checkbox w-5 h-5 accent-[#D96588] rounded cursor-pointer">
+                            <span class="text-sm sm:text-base text-plumDark font-medium">2. Take 3 slow, deep breaths from your chest (৩টি গভীর শ্বাস নাও)</span>
+                        </label>
+
+                        <label class="rx-item flex items-center gap-3 p-3 rounded-xl bg-white/90 hover:bg-roseBlush/45 border border-roseGold/50 cursor-pointer transition">
+                            <input type="checkbox" class="rx-checkbox w-5 h-5 accent-[#D96588] rounded cursor-pointer">
+                            <span class="text-sm sm:text-base text-plumDark font-medium">3. Drop your tense shoulders & unclench your jaw (কাঁধ দুটো আলগা করো)</span>
+                        </label>
+
+                        <label class="rx-item flex items-center gap-3 p-3 rounded-xl bg-white/90 hover:bg-roseBlush/45 border border-roseGold/50 cursor-pointer transition">
+                            <input type="checkbox" class="rx-checkbox w-5 h-5 accent-[#D96588] rounded cursor-pointer">
+                            <span class="text-sm sm:text-base text-plumDark font-medium">4. Zero comparison with anyone else for the next 24 hours</span>
+                        </label>
+
+                        <label class="rx-item flex items-center gap-3 p-3 rounded-xl bg-white/90 hover:bg-roseBlush/45 border border-roseGold/50 cursor-pointer transition">
+                            <input type="checkbox" class="rx-checkbox w-5 h-5 accent-[#D96588] rounded cursor-pointer">
+                            <span class="text-sm sm:text-base text-plumDark font-medium">5. Allow yourself 10 minutes of guilt-free rest & soft music</span>
+                        </label>
+
+                        <label class="rx-item flex items-center gap-3 p-3 rounded-xl bg-white/90 hover:bg-roseBlush/45 border border-roseGold/50 cursor-pointer transition">
+                            <input type="checkbox" class="rx-checkbox w-5 h-5 accent-[#D96588] rounded cursor-pointer">
+                            <span class="text-sm sm:text-base text-plumDark font-medium">6. Remember that you are already enough—just as you are</span>
+                        </label>
+                    </div>
+
+                    <p id="rx-completion-msg" class="text-center text-xs sm:text-sm font-semibold text-roseDeep min-h-[20px]">
+                        Every checkmark brings a little more peace to your mind 🌸
+                    </p>
+                </div>
+
+                <!-- Chapter Navigation Footer -->
+                <div class="pt-4 border-t border-roseGold/40 flex items-center justify-between">
+                    <button type="button" data-goto="5" class="text-xs sm:text-sm text-plumSoft hover:text-roseDeep font-medium transition">
+                        ← Previous Chapter
+                    </button>
+                    <button type="button" data-goto="7" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-roseBlush hover:bg-rosePrimary hover:text-white border border-rosePrimary/50 text-roseDeep text-xs sm:text-sm font-semibold transition">
+                        <span>Next: 26 Pocket Courage Notes →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 7 / 9: POCKET COURAGE (26 LARGE-FONT NOTES)       -->
+        <!-- ========================================================= -->
+        <section id="chapter-7" class="chapter-hidden">
+            <div class="rose-glass rounded-[2rem] p-7 sm:p-11 text-center space-y-6">
+                <div class="space-y-1.5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-roseBlush border border-roseGold text-roseDeep text-xs font-medium">
+                        Chapter 7 of 9 • Pocket Courage Deck (26 Notes)
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-plumDark pt-1">
+                        26 Pocket Notes of Courage & Love
+                    </h2>
+                    <p class="text-sm sm:text-base text-plumSoft">
+                        Large, warm reminders you can flip through anytime you need a burst of strength
+                    </p>
+                </div>
+
+                <!-- Large-Font Note Display Box -->
+                <div class="relative min-h-[235px] sm:min-h-[250px] flex flex-col items-center justify-center p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-white to-roseBlush/85 border-2 border-roseGold/75 shadow-inner">
+                    <span class="absolute top-3 left-5 text-4xl text-roseGold font-serif-display">“</span>
+                    <p id="pep-talk-text" class="font-serif-display text-xl sm:text-3xl text-plumDark font-bold leading-snug">
+                        তুমি যতটা ভাবছো, তুমি তার চেয়েও অনেক বেশি প্রস্তুত—আর সাদা অ্যাপ্রনটা ঠিক তোমারই অপেক্ষায় আছে।
+                    </p>
+                    <p id="pep-talk-sub" class="font-literary italic text-base sm:text-xl text-roseDeep mt-4 leading-relaxed">
+                        You are already capable of more than you realize, Raima.
+                    </p>
+                    <span class="absolute bottom-1 right-5 text-4xl text-roseGold font-serif-display">”</span>
+                </div>
+
+                <!-- Previous / Random / Next Controls + Counter -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                        <button id="pep-prev-btn" type="button" class="px-5 py-3 rounded-full bg-white hover:bg-roseBlush text-plumDark border border-roseGold font-semibold text-sm transition active:scale-95">
+                            ← Previous
+                        </button>
+                        <button id="pep-random-btn" type="button" class="px-6 py-3 rounded-full bg-gradient-to-r from-rosePrimary to-roseDeep text-white font-semibold text-sm sm:text-base shadow-md hover:opacity-95 transition active:scale-95">
+                            Shuffle Courage 💗
+                        </button>
+                        <button id="pep-next-btn" type="button" class="px-5 py-3 rounded-full bg-white hover:bg-roseBlush text-plumDark border border-roseGold font-semibold text-sm transition active:scale-95">
+                            Next →
+                        </button>
+                    </div>
+                    <p id="pep-talk-counter" class="text-xs sm:text-sm font-bold text-roseDeep">
+                        Note 1 of 26
+                    </p>
+                </div>
+
+                <!-- Chapter Navigation Footer -->
+                <div class="pt-4 border-t border-roseGold/40 flex items-center justify-between">
+                    <button type="button" data-goto="6" class="text-xs sm:text-sm text-plumSoft hover:text-roseDeep font-medium transition">
+                        ← Previous Chapter
+                    </button>
+                    <button type="button" data-goto="8" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-roseBlush hover:bg-rosePrimary hover:text-white border border-rosePrimary/50 text-roseDeep text-xs sm:text-sm font-semibold transition">
+                        <span>Next: Dreams After the Exam →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 8 / 9: DREAMS AFTER THE EXAM (DREAMY BUCKET LIST) -->
+        <!-- ========================================================= -->
+        <section id="chapter-8" class="chapter-hidden">
+            <div class="rose-glass rounded-[2rem] p-6 sm:p-10 space-y-6">
+                <div class="text-center space-y-1.5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-roseBlush border border-roseGold text-roseDeep text-xs font-medium">
+                        Chapter 8 of 9 • Dreams After the Exam
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-plumDark pt-1">
+                        Everything Waiting for Us Once This Is Over
+                    </h2>
+                    <p class="text-sm sm:text-base text-plumSoft max-w-xl mx-auto">
+                        Close your eyes for a second and picture life right after you walk out of that exam hall. Tap the dreamy plans you want to do first, <span class="dynamic-name font-semibold text-roseDeep">Raima Rahman</span>!
+                    </p>
+                </div>
+
+                <!-- 8 Vivid, Dreamy Post-Exam Scenes -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="bucket-list-grid">
+                    <button type="button" class="bucket-item text-left p-5 rounded-2xl bg-white/90 hover:bg-roseBlush/55 border border-roseGold/65 transition flex items-start gap-3.5">
+                        <span class="bucket-heart text-2xl shrink-0 transition-transform">🤍</span>
+                        <div class="space-y-1">
+                            <h3 class="font-serif-display font-bold text-plumDark text-base sm:text-lg">Long Unhurried Sunset Walks</h3>
+                            <p class="text-xs sm:text-sm text-plumSoft leading-relaxed">
+                                Walking side by side under a pastel golden-pink sky with nowhere to rush, no alarms ringing, and zero syllabus chapters hanging over your head.
+                            </p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="bucket-item text-left p-5 rounded-2xl bg-white/90 hover:bg-roseBlush/55 border border-roseGold/65 transition flex items-start gap-3.5">
+                        <span class="bucket-heart text-2xl shrink-0 transition-transform">🤍</span>
+                        <div class="space-y-1">
+                            <h3 class="font-serif-display font-bold text-plumDark text-base sm:text-lg">Celebrating Over All Your Favorite Food</h3>
+                            <p class="text-xs sm:text-sm text-plumSoft leading-relaxed">
+                                Fuchka, street-food treats, desserts, and your favorite comfort meal—a proper feast celebrating your courage and months of discipline.
+                            </p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="bucket-item text-left p-5 rounded-2xl bg-white/90 hover:bg-roseBlush/55 border border-roseGold/65 transition flex items-start gap-3.5">
+                        <span class="bucket-heart text-2xl shrink-0 transition-transform">🤍</span>
+                        <div class="space-y-1">
+                            <h3 class="font-serif-display font-bold text-plumDark text-base sm:text-lg">Peaceful Afternoon Coffee & Tea Talks</h3>
+                            <p class="text-xs sm:text-sm text-plumSoft leading-relaxed">
+                                Sitting across from each other at a quiet corner table, talking about random dreams, silly stories, and everything you missed while studying.
+                            </p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="bucket-item text-left p-5 rounded-2xl bg-white/90 hover:bg-roseBlush/55 border border-roseGold/65 transition flex items-start gap-3.5">
+                        <span class="bucket-heart text-2xl shrink-0 transition-transform">🤍</span>
+                        <div class="space-y-1">
+                            <h3 class="font-serif-display font-bold text-plumDark text-base sm:text-lg">Browsing Bookstores Just for Poetry & Stories</h3>
+                            <p class="text-xs sm:text-sm text-plumSoft leading-relaxed">
+                                Picking up novels, poetry, and pretty stationery purely for joy—without a single highlighter or exam timer in sight.
+                            </p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="bucket-item text-left p-5 rounded-2xl bg-white/90 hover:bg-roseBlush/55 border border-roseGold/65 transition flex items-start gap-3.5">
+                        <span class="bucket-heart text-2xl shrink-0 transition-transform">🤍</span>
+                        <div class="space-y-1">
+                            <h3 class="font-serif-display font-bold text-plumDark text-base sm:text-lg">Evening Breeze & Stargazing Drive</h3>
+                            <p class="text-xs sm:text-sm text-plumSoft leading-relaxed">
+                                Windows rolled down, your favorite soft songs playing on repeat, letting the cool evening wind wash away months of stress.
+                            </p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="bucket-item text-left p-5 rounded-2xl bg-white/90 hover:bg-roseBlush/55 border border-roseGold/65 transition flex items-start gap-3.5">
+                        <span class="bucket-heart text-2xl shrink-0 transition-transform">🤍</span>
+                        <div class="space-y-1">
+                            <h3 class="font-serif-display font-bold text-plumDark text-base sm:text-lg">10 Hours of Deep, Alarm-Free Sleep</h3>
+                            <p class="text-xs sm:text-sm text-plumSoft leading-relaxed">
+                                Waking up naturally in soft morning sunlight knowing your hardest battle is behind you and you gave it your entire heart.
+                            </p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="bucket-item text-left p-5 rounded-2xl bg-white/90 hover:bg-roseBlush/55 border border-roseGold/65 transition flex items-start gap-3.5">
+                        <span class="bucket-heart text-2xl shrink-0 transition-transform">🤍</span>
+                        <div class="space-y-1">
+                            <h3 class="font-serif-display font-bold text-plumDark text-base sm:text-lg">A Golden-Hour Photo Day</h3>
+                            <p class="text-xs sm:text-sm text-plumSoft leading-relaxed">
+                                Capturing your brightest, most carefree smile once the weight lifts off your shoulders—because you deserve to shine.
+                            </p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="bucket-item text-left p-5 rounded-2xl bg-white/90 hover:bg-roseBlush/55 border border-roseGold/65 transition flex items-start gap-3.5">
+                        <span class="bucket-heart text-2xl shrink-0 transition-transform">🤍</span>
+                        <div class="space-y-1">
+                            <h3 class="font-serif-display font-bold text-plumDark text-base sm:text-lg">Toasting Your White Coat Journey</h3>
+                            <p class="text-xs sm:text-sm text-plumSoft leading-relaxed">
+                                Celebrating the incredible woman and future doctor you are becoming—and the bright new chapter waiting ahead of you.
+                            </p>
+                        </div>
+                    </button>
+                </div>
+
+                <p id="bucket-status-text" class="text-center text-xs sm:text-sm font-semibold text-roseDeep">
+                    Tap your favorite post-exam dreams (0 / 8 selected)
+                </p>
+
+                <!-- Chapter Navigation Footer -->
+                <div class="pt-4 border-t border-roseGold/40 flex items-center justify-between">
+                    <button type="button" data-goto="7" class="text-xs sm:text-sm text-plumSoft hover:text-roseDeep font-medium transition">
+                        ← Previous Chapter
+                    </button>
+                    <button type="button" data-goto="9" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-roseBlush hover:bg-rosePrimary hover:text-white border border-rosePrimary/50 text-roseDeep text-xs sm:text-sm font-semibold transition">
+                        <span>Final Chapter (9 of 9) →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER 9 / 9: DEEP APPRECIATION & PROMISE FINALE         -->
+        <!-- ========================================================= -->
+        <section id="chapter-9" class="chapter-hidden">
+            <!-- Locked Keepsake Card -->
+            <div id="locked-finale-card" class="rose-glass rounded-[2rem] p-8 sm:p-12 text-center space-y-6 border-2 border-rosePrimary/55 cursor-pointer transition-transform hover:scale-[1.01]" role="button" tabindex="0">
+                <div class="w-16 h-16 mx-auto rounded-full bg-roseBlush border-2 border-rosePrimary flex items-center justify-center text-3xl shadow-md">
+                    🔒
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-xs uppercase tracking-widest text-roseDeep font-bold">
+                        Chapter 9 of 9 • Final Keepsake Letter
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-plumDark">
+                        A Letter of Deep Appreciation & Promise
+                    </h2>
+                    <p class="text-sm sm:text-base text-plumSoft max-w-md mx-auto leading-relaxed">
+                        এই শেষ অধ্যায়টি তোমার পরিশ্রম, তোমার ত্যাগ এবং তোমার প্রাপ্য সম্মানের জন্য লেখা। যখন প্রস্তুত মনে হবে, তখন নিচে ট্যাপ করে চিঠিটি খোলো।
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <span class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-rosePrimary to-roseDeep text-white font-semibold text-sm sm:text-base shadow-lg">
+                        <span>Tap to Unlock Your Final Letter ✨</span>
+                    </span>
+                </div>
+
+                <div class="pt-3">
+                    <button type="button" data-goto="8" class="text-xs text-plumSoft hover:text-roseDeep font-medium transition" onclick="event.stopPropagation();">
+                        ← Previous Chapter
+                    </button>
+                </div>
+            </div>
+
+            <!-- Unlocked Rich Appreciation Letter & Post-Exam Celebration Voucher -->
+            <div id="unlocked-finale-card" class="hidden stationery-sheet rounded-[2rem] p-5 sm:p-10 border-2 border-rosePrimary/65 shadow-xl">
+                <div class="border border-roseGold rounded-2xl p-6 sm:p-9 space-y-6">
+                    
+                    <div class="text-center space-y-2 border-b border-roseGold/60 pb-6">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-roseBlush text-roseDeep text-xs font-bold tracking-wide">
+                            🩺 In Honor of Everything You Have Given
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-plumDark pt-1">
+                            To <span class="dynamic-name text-roseDeep">Raima Rahman</span> — The Heart Behind the White Coat
+                        </h2>
+                        <p class="font-literary italic text-xs sm:text-sm text-plumSoft">
+                            For every quiet sacrifice, every late-night page, and the extraordinary grace you carry.
+                        </p>
+                    </div>
+
+                    <!-- Long, Deeply Appreciative Paragraphs -->
+                    <div class="space-y-5 text-base sm:text-lg text-plumDark leading-relaxed">
+                        <p>
+                            My dearest <span class="dynamic-name font-semibold text-roseDeep">Raima Rahman</span>, before a single question paper is handed out, I want you to pause and truly see yourself the way I see you. I have watched how tirelessly you have worked for this dream—the nights you stayed awake when the rest of the world was asleep, the outings and comforts you quietly gave up without complaining, and the sheer mental strength it took to sit at that desk day after day even when exhaustion weighed heavy on your shoulders.
+                        </p>
+                        <p>
+                            তোমার এই নীরব ত্যাগ, অদম্য অধ্যবসায় আর প্রতিটি ছোট ছোট প্রচেষ্টা আমার চোখে অমূল্য। মানুষ শুধু শেষের ফলাফলটা দেখে, কিন্তু আমি দেখেছি তোমার প্রতিটি ভোরের তাড়া, প্রতিটি কঠিন অধ্যায়ের সাথে তোমার লড়াই, আর হাজারো চাপের মাঝেও নিজের স্বপ্নটাকে আঁকড়ে ধরে রাখার অসাধারণ মানসিকতা। You did not take shortcuts—you earned every single step of your readiness with honesty, patience, and heart.
+                        </p>
+                        <p>
+                            You deserve every bit of peace, joy, and triumph that is coming your way—not because of luck, but because of the character, kindness, and resilience you have built inside yourself. একজন ভালো চিকিৎসক হওয়ার জন্য যে কোমল হৃদয়, মানুষের কষ্ট বোঝার ক্ষমতা এবং দায়িত্ববোধ প্রয়োজন, তা তোমার ভেতরে আগে থেকেই পূর্ণতা পেয়েছে। No exam room can ever measure your full worth, yet I know with all my heart that you are destined for beautiful things.
+                        </p>
+                        <p class="font-literary italic text-roseDeep">
+                            Walk into that hall with your head held high, breathe steadily, and trust the work you put in. Regardless of anything else in this world, I am endlessly proud of you—today, on exam day, and always.
+                        </p>
+                    </div>
+
+                    <!-- Post-Exam Celebration & Date Voucher -->
+                    <div class="rounded-2xl bg-gradient-to-r from-roseCanvas to-roseBlush p-5 sm:p-6 border-2 border-dashed border-rosePrimary/75 space-y-4">
+                        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-2xl shadow-sm shrink-0">
+                                🌸
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-[11px] uppercase tracking-wider font-bold text-roseDeep">
+                                    Official Keepsake • Future Dr. Raima Rahman Celebration & Post-Exam Date Voucher
+                                </span>
+                                <h4 class="font-serif-display font-bold text-plumDark text-base sm:text-lg">
+                                    “Redeemable immediately after your exam: One completely unhurried afternoon together—your favorite food, endless laughter, and zero talk about textbooks.”
+                                </h4>
+                            </div>
+                        </div>
+
+                        <div class="text-center sm:text-right">
+                            <button id="accept-promise-btn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-rosePrimary to-roseDeep text-white text-sm font-semibold shadow-md hover:opacity-95 transition active:scale-95">
+                                <span>Claim My Celebration Voucher 💌</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-plumSoft border-t border-roseGold/60">
+                        <button type="button" data-goto="1" class="text-xs underline hover:text-roseDeep font-medium transition">
+                            Restart From Chapter 1
+                        </button>
+                        <span class="font-serif-display font-bold text-roseDeep">
+                            — Always in your corner, cheering the loudest 💗
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: MULTI-LETTER ENVELOPE VIEWER (TABS INSIDE)       -->
+    <!-- ========================================================= -->
+    <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plumDark/45 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="stationery-sheet relative w-full max-w-2xl rounded-3xl p-6 sm:p-9 border-2 border-roseGold shadow-2xl max-h-[90vh] overflow-y-auto animate-soft-fade">
+            
+            <!-- Modal Top Bar -->
+            <div class="flex items-center justify-between gap-4 pb-3 border-b border-roseGold/60">
+                <span id="modal-envelope-tag" class="text-xs font-bold px-3 py-1 rounded-full bg-roseBlush text-roseDeep">
+                    Envelope 01
+                </span>
+                <button id="close-letter-modal" type="button" class="w-9 h-9 rounded-full bg-roseBlush hover:bg-roseGold/60 flex items-center justify-center text-plumDark font-bold transition" aria-label="Close">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Envelope Condition Title -->
+            <div class="pt-4 pb-3">
+                <h3 id="modal-envelope-heading" class="font-serif-display text-xl sm:text-2xl font-bold text-plumDark leading-snug">
+                    Open When...
+                </h3>
+                <p class="text-xs text-plumSoft mt-1">
+                    Multiple letters are tucked inside this envelope—switch tabs below to read each one:
+                </p>
+
+                <!-- Multiple Letters Switcher Tabs -->
+                <div id="modal-letter-tabs" class="flex flex-wrap items-center gap-2 mt-3">
+                    <!-- Dynamic Letter 1, Letter 2, Letter 3 tabs injected here -->
+                </div>
+            </div>
+
+            <!-- Active Letter Content -->
+            <div class="py-4 border-t border-roseGold/40 space-y-4">
+                <h4 id="modal-subletter-title" class="font-literary italic font-semibold text-lg text-roseDeep">
+                    Letter 1
+                </h4>
+                <div id="modal-letter-body" class="space-y-4 text-base sm:text-lg text-plumDark/95 leading-relaxed">
+                    <!-- Dynamic rich paragraphs injected here -->
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="pt-4 border-t border-roseGold/60 flex flex-wrap items-center justify-between gap-3">
+                <span class="font-literary italic text-xs text-roseDeep">Written with love for <span class="dynamic-name">Raima Rahman</span> 💗</span>
+                <div class="flex items-center gap-2">
+                    <button id="modal-next-letter-btn" type="button" class="px-4 py-2 rounded-full bg-roseBlush hover:bg-roseGold/50 text-roseDeep text-xs sm:text-sm font-semibold transition">
+                        Read Next Letter in Envelope →
+                    </button>
+                    <button id="close-letter-btn-bottom" type="button" class="px-5 py-2 rounded-full bg-roseDeep text-white text-xs sm:text-sm font-medium hover:opacity-95 transition">
+                        Fold Envelope
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: PERSONALIZED NAME EDITOR                         -->
+    <!-- ========================================================= -->
+    <div id="name-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plumDark/45 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="rose-glass w-full max-w-sm rounded-3xl p-6 sm:p-8 border-2 border-roseGold shadow-2xl space-y-5 animate-soft-fade">
+            <div class="space-y-1">
+                <h3 class="font-serif-display text-xl font-bold text-plumDark">Personalize Name ✍️</h3>
+                <p class="text-sm text-plumSoft">
+                    Currently set to <strong>Raima Rahman</strong>. You can update it anytime and every letter, badge, and prescription will update instantly.
+                </p>
+            </div>
+
+            <div>
+                <label for="name-input" class="block text-xs font-bold text-roseDeep mb-1.5">Her Name</label>
+                <input id="name-input" type="text" maxlength="32" value="Raima Rahman" placeholder="Raima Rahman" class="w-full px-4 py-3 rounded-xl bg-white border border-roseGold focus:outline-none focus:border-rosePrimary text-plumDark text-base">
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button id="cancel-name-btn" type="button" class="px-4 py-2 rounded-full text-sm text-plumSoft hover:bg-roseBlush transition">
+                    Cancel
+                </button>
+                <button id="save-name-btn" type="button" class="px-5 py-2 rounded-full bg-gradient-to-r from-rosePrimary to-roseDeep text-white text-sm font-semibold hover:opacity-95 transition">
+                    Save Name
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC                                          -->
+    <!-- ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // ---------------------------------------------------------
+            // 1. CANVAS: FLOATING SOFT ROSE PETALS & SPARKLES
+            // ---------------------------------------------------------
+            const canvas = document.getElementById('pink-canvas');
+            const ctx = canvas.getContext('2d');
+            let petals = [];
+            let sparkles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class RosePinkPetal {
+                constructor() { this.reset(true); }
+                reset(initial = false) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = initial ? Math.random() * canvas.height : -20;
+                    this.size = 5 + Math.random() * 6;
+                    this.speedY = 0.32 + Math.random() * 0.52;
+                    this.speedX = (Math.random() - 0.5) * 0.42;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.spin = (Math.random() - 0.5) * 0.02;
+                    this.sway = Math.random() * Math.PI * 2;
+                    this.alpha = 0.34 + Math.random() * 0.34;
+                    this.color = Math.random() > 0.45 ? '232, 165, 184' : '244, 178, 198';
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.sway += 0.018;
+                    this.x += this.speedX + Math.sin(this.sway) * 0.38;
+                    this.angle += this.spin;
+                    if (this.y > canvas.height + 20) this.reset(false);
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.bezierCurveTo(this.size, -this.size * 0.5, this.size * 0.85, this.size, 0, this.size);
+                    ctx.bezierCurveTo(-this.size * 0.85, this.size, -this.size, -this.size * 0.5, 0, -this.size);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            class SoftSparkle {
+                constructor() { this.reset(true); }
+                reset(initial = false) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = initial ? Math.random() * canvas.height : canvas.height + 15;
+                    this.radius = 2 + Math.random() * 3.5;
+                    this.speedY = -(0.18 + Math.random() * 0.34);
+                    this.phase = Math.random() * Math.PI * 2;
+                    this.pulse = 0.02 + Math.random() * 0.025;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.phase += this.pulse;
+                    if (this.y < -15) this.reset(false);
+                }
+                draw() {
+                    const alpha = 0.3 + 0.55 * Math.sin(this.phase);
+                    const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius * 3);
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+                    grad.addColorStop(0.5, `rgba(217, 101, 136, ${alpha * 0.45})`);
+                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius * 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            const particleCount = Math.min(32, Math.floor((window.innerWidth * window.innerHeight) / 34000));
+            for (let i = 0; i < particleCount; i++) {
+                petals.push(new RosePinkPetal());
+                sparkles.push(new SoftSparkle());
+            }
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                petals.forEach(p => { p.update(); p.draw(); });
+                sparkles.forEach(s => { s.update(); s.draw(); });
+                requestAnimationFrame(animateCanvas);
+            }
+            animateCanvas();
+
+            // ---------------------------------------------------------
+            // 2. PERSONALIZED NAME SYNCHRONIZATION (DEFAULT: RAIMA RAHMAN)
+            // ---------------------------------------------------------
+            const nameModal = document.getElementById('name-modal');
+            const openNameModalBtn = document.getElementById('open-name-modal-btn');
+            const cancelNameBtn = document.getElementById('cancel-name-btn');
+            const saveNameBtn = document.getElementById('save-name-btn');
+            const nameInput = document.getElementById('name-input');
+            let currentRecipientName = 'Raima Rahman';
+
+            function applyRecipientName(rawName) {
+                const trimmed = (rawName || '').trim();
+                currentRecipientName = trimmed || 'Raima Rahman';
+                document.querySelectorAll('.dynamic-name').forEach(el => {
+                    el.textContent = currentRecipientName;
+                });
+                try {
+                    localStorage.setItem('calmCapsuleRaimaName', currentRecipientName);
+                } catch (e) {}
+            }
+
+            try {
+                const saved = localStorage.getItem('calmCapsuleRaimaName');
+                if (saved) {
+                    nameInput.value = saved;
+                    applyRecipientName(saved);
+                } else {
+                    applyRecipientName('Raima Rahman');
+                }
+            } catch (e) {
+                applyRecipientName('Raima Rahman');
+            }
+
+            openNameModalBtn.addEventListener('click', () => {
+                nameModal.classList.remove('hidden');
+                nameModal.classList.add('flex');
+                nameInput.focus();
+            });
+
+            function closeNameModal() {
+                nameModal.classList.add('hidden');
+                nameModal.classList.remove('flex');
+            }
+
+            cancelNameBtn.addEventListener('click', closeNameModal);
+            saveNameBtn.addEventListener('click', () => {
+                applyRecipientName(nameInput.value);
+                closeNameModal();
+            });
+            nameInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    applyRecipientName(nameInput.value);
+                    closeNameModal();
+                }
+            });
+
+            // ---------------------------------------------------------
+            // 3. 9-CHAPTER NAVIGATION & PROGRESS BAR
+            // ---------------------------------------------------------
+            const totalChapters = 9;
+            const chapterPills = document.querySelectorAll('.chapter-pill');
+            const progressBar = document.getElementById('overall-progress-bar');
+            const fractionLabel = document.getElementById('chapter-fraction-label');
+
+            function goToChapter(target) {
+                if (target < 1 || target > totalChapters) return;
+
+                for (let i = 1; i <= totalChapters; i++) {
+                    const sec = document.getElementById(`chapter-${i}`);
+                    if (sec) {
+                        sec.classList.remove('chapter-active');
+                        sec.classList.add('chapter-hidden');
+                    }
+                }
+
+                const activeSec = document.getElementById(`chapter-${target}`);
+                if (activeSec) {
+                    activeSec.classList.remove('chapter-hidden');
+                    void activeSec.offsetWidth;
+                    activeSec.classList.add('chapter-active');
+                }
+
+                const percent = (target / totalChapters) * 100;
+                progressBar.style.width = `${percent}%`;
+                fractionLabel.textContent = `Chapter ${target} / 9`;
+
+                chapterPills.forEach(pill => {
+                    const step = parseInt(pill.getAttribute('data-step'), 10);
+                    if (step === target) {
+                        pill.className = 'chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition border border-rosePrimary bg-rosePrimary text-white shadow-sm';
+                        pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    } else if (step < target) {
+                        pill.className = 'chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-rosePrimary/40 bg-roseBlush text-roseDeep hover:bg-roseGold/40';
+                    } else {
+                        pill.className = 'chapter-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium transition border border-roseGold/50 bg-white/75 text-plumSoft hover:bg-roseBlush';
+                    }
+                });
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            chapterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    goToChapter(parseInt(pill.getAttribute('data-step'), 10));
+                });
+            });
+
+            document.querySelectorAll('[data-goto]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    goToChapter(parseInt(btn.getAttribute('data-goto'), 10));
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 4. WEB AUDIO API: 3 DISTINCT AMBIENT SOUNDSCAPES
+            //    (1. Romantic Piano, 2. Rainy Sanctuary, 3. Soft Lullaby Song)
+            // ---------------------------------------------------------
+            const soundModeBtns = document.querySelectorAll('.sound-mode-btn');
+            const soundMuteBtn = document.getElementById('sound-mute-btn');
+
+            let audioCtx = null;
+            let activeSoundMode = null;
+            let modeTimer = null;
+            let rainGainNode = null;
+            let musicGainNode = null;
+            let stepIndex = 0;
+
+            function ensureAudioContext() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+
+                    // Master gains for Rain & Melodic Synth
+                    rainGainNode = audioCtx.createGain();
+                    rainGainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                    rainGainNode.connect(audioCtx.destination);
+
+                    musicGainNode = audioCtx.createGain();
+                    musicGainNode.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                    musicGainNode.connect(audioCtx.destination);
+
+                    // Continuous Pink-Noise Rain Loop
+                    const bufferSize = audioCtx.sampleRate * 4;
+                    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const output = noiseBuffer.getChannelData(0);
+                    let lastOut = 0.0;
+                    for (let i = 0; i < bufferSize; i++) {
+                        const white = Math.random() * 2 - 1;
+                        output[i] = (lastOut + (0.02 * white)) / 1.02;
+                        lastOut = output[i];
+                        output[i] *= 2.4;
+                    }
+
+                    const rainSource = audioCtx.createBufferSource();
+                    rainSource.buffer = noiseBuffer;
+                    rainSource.loop = true;
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 520;
+
+                    rainSource.connect(filter);
+                    filter.connect(rainGainNode);
+                    rainSource.start(0);
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playTone(freq, startTime, duration, peakGain = 0.05, type = 'sine') {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.exponentialRampToValueAtTime(peakGain, startTime + Math.min(0.35, duration * 0.25));
+                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(musicGainNode);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration + 0.1);
+            }
+
+            // Mode 1: Romantic Warm Arpeggio Chords
+            const romanticProgression = [
+                [261.63, 329.63, 392.00, 493.88], // Cmaj7
+                [220.00, 261.63, 329.63, 392.00], // Am7
+                [174.61, 220.00, 261.63, 349.23], // Fmaj7
+                [196.00, 246.94, 293.66, 392.00]  // G6
+            ];
+
+            function triggerRomanticStep() {
+                if (activeSoundMode !== 'romantic') return;
+                const now = audioCtx.currentTime;
+                const chord = romanticProgression[stepIndex % romanticProgression.length];
+                stepIndex++;
+                chord.forEach((freq, i) => {
+                    playTone(freq, now + i * 0.22, 4.4, 0.055, 'sine');
+                });
+            }
+
+            // Mode 2: Rainy Sanctuary (Gentle Rain + Occasional Distant Warm Chime)
+            const rainyChimes = [523.25, 659.25, 587.33, 493.88];
+            function triggerRainyChime() {
+                if (activeSoundMode !== 'rainy') return;
+                const now = audioCtx.currentTime;
+                const note = rainyChimes[stepIndex % rainyChimes.length];
+                stepIndex++;
+                playTone(note, now, 3.8, 0.025, 'sine');
+            }
+
+            // Mode 3: Soft Lullaby Song (Music-Box / Harp Melody)
+            const lullabyMelody = [
+                392.00, 329.63, 392.00, 523.25, 493.88, 440.00, 392.00,
+                349.23, 329.63, 293.66, 329.63, 392.00, 329.63, 261.63
+            ];
+            function triggerLullabyNote() {
+                if (activeSoundMode !== 'lullaby') return;
+                const now = audioCtx.currentTime;
+                const freq = lullabyMelody[stepIndex % lullabyMelody.length];
+                stepIndex++;
+                playTone(freq, now, 1.35, 0.065, 'triangle');
+                if (stepIndex % 2 === 1) {
+                    playTone(freq * 0.5, now, 1.8, 0.035, 'sine');
+                }
+            }
+
+            function setSoundMode(mode) {
+                try {
+                    ensureAudioContext();
+                    clearInterval(modeTimer);
+                    const now = audioCtx.currentTime;
+
+                    if (mode === 'off' || activeSoundMode === mode) {
+                        activeSoundMode = null;
+                        rainGainNode.gain.cancelScheduledValues(now);
+                        rainGainNode.gain.setValueAtTime(rainGainNode.gain.value, now);
+                        rainGainNode.gain.linearRampToValueAtTime(0.0001, now + 0.7);
+                        soundMuteBtn.classList.add('hidden');
+                        updateSoundButtonsUI(null);
+                        return;
+                    }
+
+                    activeSoundMode = mode;
+                    stepIndex = 0;
+                    soundMuteBtn.classList.remove('hidden');
+                    updateSoundButtonsUI(mode);
+
+                    if (mode === 'romantic') {
+                        rainGainNode.gain.cancelScheduledValues(now);
+                        rainGainNode.gain.linearRampToValueAtTime(0.025, now + 0.8);
+                        triggerRomanticStep();
+                        modeTimer = setInterval(triggerRomanticStep, 4600);
+                    } else if (mode === 'rainy') {
+                        rainGainNode.gain.cancelScheduledValues(now);
+                        rainGainNode.gain.linearRampToValueAtTime(0.14, now + 1.0);
+                        triggerRainyChime();
+                        modeTimer = setInterval(triggerRainyChime, 5400);
+                    } else if (mode === 'lullaby') {
+                        rainGainNode.gain.cancelScheduledValues(now);
+                        rainGainNode.gain.linearRampToValueAtTime(0.0001, now + 0.6);
+                        triggerLullabyNote();
+                        modeTimer = setInterval(triggerLullabyNote, 950);
+                    }
+                } catch (e) {}
+            }
+
+            function updateSoundButtonsUI(activeMode) {
+                soundModeBtns.forEach(btn => {
+                    const m = btn.getAttribute('data-sound');
+                    if (m === activeMode) {
+                        btn.className = 'sound-mode-btn text-[11px] sm:text-xs px-2.5 py-1 rounded-full font-semibold bg-gradient-to-r from-rosePrimary to-roseDeep text-white shadow-sm transition';
+                    } else {
+                        btn.className = 'sound-mode-btn text-[11px] sm:text-xs px-2.5 py-1 rounded-full font-medium text-plumSoft hover:text-roseDeep transition';
+                    }
+                });
+            }
+
+            soundModeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setSoundMode(btn.getAttribute('data-sound'));
+                });
+            });
+            soundMuteBtn.addEventListener('click', () => setSoundMode('off'));
+
+            // ---------------------------------------------------------
+            // 5. CHAPTER 2: GUIDED 4-4-4 BREATHING ORB
+            // ---------------------------------------------------------
+            const breatheOrb = document.getElementById('breathe-orb');
+            const breatheInstruction = document.getElementById('breathe-instruction');
+            const breatheTimer = document.getElementById('breathe-timer');
+            const breatheStartBtn = document.getElementById('breathe-start-btn');
+            const breatheStopBtn = document.getElementById('breathe-stop-btn');
+            const breatheStatusMsg = document.getElementById('breathe-status-msg');
+
+            let breatheTimeout = null;
+            let countdownInterval = null;
+            let isBreathing = false;
+            let currentCycle = 0;
+            const totalCycles = 4;
+
+            function startStepCountdown(seconds) {
+                clearInterval(countdownInterval);
+                let rem = seconds;
+                breatheTimer.textContent = `${rem}s`;
+                countdownInterval = setInterval(() => {
+                    rem--;
+                    if (rem > 0) {
+                        breatheTimer.textContent = `${rem}s`;
+                    } else {
+                        clearInterval(countdownInterval);
+                    }
+                }, 1000);
+            }
+
+            function runBreathingCycle() {
+                if (!isBreathing) return;
+                if (currentCycle >= totalCycles) {
+                    stopBreathing(true);
+                    return;
+                }
+
+                currentCycle++;
+                breatheStatusMsg.textContent = `Calm Cycle ${currentCycle} of 4 • শ্বাস নাও, ধরে রাখো, ছেড়ে দাও`;
+
+                breatheInstruction.textContent = 'Inhale...';
+                breatheOrb.className = 'w-32 h-32 sm:w-36 sm:h-36 rounded-full flex flex-col items-center justify-center p-4 text-center orb-inhale';
+                startStepCountdown(4);
+
+                breatheTimeout = setTimeout(() => {
+                    if (!isBreathing) return;
+                    breatheInstruction.textContent = 'Hold...';
+                    breatheOrb.className = 'w-32 h-32 sm:w-36 sm:h-36 rounded-full flex flex-col items-center justify-center p-4 text-center orb-hold';
+                    startStepCountdown(4);
+
+                    breatheTimeout = setTimeout(() => {
+                        if (!isBreathing) return;
+                        breatheInstruction.textContent = 'Exhale...';
+                        breatheOrb.className = 'w-32 h-32 sm:w-36 sm:h-36 rounded-full flex flex-col items-center justify-center p-4 text-center orb-exhale';
+                        startStepCountdown(4);
+
+                        breatheTimeout = setTimeout(() => {
+                            runBreathingCycle();
+                        }, 4000);
+                    }, 4000);
+                }, 4000);
+            }
+
+            function stopBreathing(completed = false) {
+                isBreathing = false;
+                clearTimeout(breatheTimeout);
+                clearInterval(countdownInterval);
+                breatheOrb.className = 'w-32 h-32 sm:w-36 sm:h-36 rounded-full flex flex-col items-center justify-center p-4 text-center';
+                breatheStartBtn.classList.remove('hidden');
+                breatheStopBtn.classList.add('hidden');
+
+                if (completed) {
+                    breatheInstruction.textContent = 'Centered';
+                    breatheTimer.textContent = 'Peaceful & Steady';
+                    breatheStatusMsg.textContent = `Beautifully done, ${currentRecipientName}. Your mind is calmer now 🌸`;
+                    breatheStartBtn.textContent = 'Breathe Again 🌸';
+                } else {
+                    breatheInstruction.textContent = 'Ready?';
+                    breatheTimer.textContent = '4-4-4 Rhythm';
+                    breatheStatusMsg.textContent = '4 gentle cycles • শ্বাস নাও, ধরে রাখো, ধীরে ছেড়ে দাও';
+                    breatheStartBtn.textContent = 'Begin 4 Calming Cycles 🌸';
+                }
+            }
+
+            breatheStartBtn.addEventListener('click', () => {
+                isBreathing = true;
+                currentCycle = 0;
+                breatheStartBtn.classList.add('hidden');
+                breatheStopBtn.classList.remove('hidden');
+                runBreathingCycle();
+            });
+            breatheStopBtn.addEventListener('click', () => stopBreathing(false));
+
+            // ---------------------------------------------------------
+            // 6. CHAPTER 3: PIN YOUR NAME BADGE
+            // ---------------------------------------------------------
+            const manifestCoatBtn = document.getElementById('manifest-coat-btn');
+            const coatNameplate = document.getElementById('coat-nameplate');
+            const manifestFeedback = document.getElementById('manifest-feedback');
+
+            manifestCoatBtn.addEventListener('click', () => {
+                coatNameplate.classList.remove('bg-white', 'text-plumSoft', 'border-roseGold');
+                coatNameplate.classList.add('bg-gradient-to-r', 'from-rosePrimary', 'to-roseDeep', 'text-white', 'border-transparent', 'badge-manifested', 'scale-105');
+                manifestCoatBtn.innerHTML = '<span>Pinned to Your Future ✨</span>';
+                manifestFeedback.textContent = `খুব শীঘ্রই এই নামফলকটি বাস্তবে তোমার সাদা অ্যাপ্রনে শোভা পাবে, ${currentRecipientName} 🩺💗`;
+                launchPetalBurst(18);
+            });
+
+            // ---------------------------------------------------------
+            // 7. CHAPTER 4: 15 SECRET ENVELOPES (MULTIPLE FULL LETTERS EACH)
+            // ---------------------------------------------------------
+            const envelopesData = [
+                {
+                    num: '01',
+                    icon: '🌙',
+                    title: 'Open the night before the exam',
+                    sub: 'পরীক্ষার আগের রাতে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Permission to Rest',
+                            paragraphs: [
+                                'My dearest {name}, tonight is not for cramming new chapters or testing your memory on obscure lines. Tonight is strictly for letting your tired mind and body rest after months of tireless effort.',
+                                'আগামীকাল সকালের জন্য তোমার কলম, অ্যাডমিট কার্ড আর প্রয়োজনীয় সবকিছু গুছিয়ে রেখে নিশ্চিন্তে বই বন্ধ করো। তুমি যা পড়েছো, তা তোমার ভেতরেই সুরক্ষিত আছে। A rested brain recalls twice as clearly as an exhausted one—so tonight, let sleep be your final preparation.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: A Quiet Goodnight Prayer',
+                            paragraphs: [
+                                'As you turn off your desk lamp tonight, I want you to feel a warm blanket of peace wrap around your heart. Remember that you are never walking into tomorrow alone—my prayers, my belief in you, and all my love are walking right beside you.',
+                                'শুভরাত্রি, {name}। আজ রাতে কোনো দুশ্চিন্তা নয়—শুধু প্রশান্তির ঘুম আর আগামীকালের সুন্দর সকালের স্বপ্ন নিয়ে চোখ বন্ধ করো।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Morning Reminder',
+                            paragraphs: [
+                                'When your alarm rings tomorrow morning, take three slow breaths before checking your phone. Drink a glass of water, eat something light, and smile at yourself in the mirror—because the person looking back has already conquered so much to reach this morning.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '02',
+                    icon: '🩺',
+                    title: 'Open on exam morning before entering the hall',
+                    sub: 'পরীক্ষার হলে ঢোকার ঠিক আগে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Calm Amid the Crowd',
+                            paragraphs: [
+                                'Look around at the crowd outside the exam hall, {name}, and then gently bring all your focus back to your own breathing. You are not competing against thousands of strangers—you are simply showing up to do your own calm, steady best.',
+                                'চারপাশের কোলাহল বা অন্যদের কথাবার্তায় একদমই কান দেবে না। লম্বা একটা নিঃশ্বাস নাও—তুমি প্রস্তুত, তুমি শান্ত, এবং তুমি ঠিকই পারবে।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Strategy & Steadiness',
+                            paragraphs: [
+                                'Once the question paper is in your hands, read each question with soft eyes and a clear mind. Start with the questions you know right away to build momentum. If one question looks tricky, skip it gracefully and come back later without letting it steal your peace.',
+                                'তোমার সহজাত জ্ঞান আর মাসের পর মাস করা অনুশীলনের ওপর পূর্ণ ভরসা রাখো।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: My Heart With You',
+                            paragraphs: [
+                                'Right now, wherever I am, I am silently cheering for you and praying for clarity in every single answer you mark. Go shine softly and steadily, future Dr. {name}.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '03',
+                    icon: '🧠',
+                    title: 'Open when your mind goes blank or feels overwhelmed',
+                    sub: 'যখন মনে হবে কিচ্ছু মনে থাকছে না • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: The Illusion of Forgetting',
+                            paragraphs: [
+                                'Right before a big exam, an overloaded brain often tricks you into feeling like everything has vanished. Please believe me, {name}—that feeling is a completely normal illusion of stress, not the truth.',
+                                'গত কয়েক মাসে তুমি যা কিছু পড়েছো, লিখেছো এবং রিভিশন দিয়েছো, তার সবই তোমার স্মৃতিতে জমা আছে। পরীক্ষার হলে প্রশ্নপত্র চোখের সামনে এলেই উত্তরগুলো ঠিকই আলোর মতো ভেসে উঠবে।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: 60-Second Reset',
+                            paragraphs: [
+                                'Put your pen down for sixty seconds. Close your eyes, unclench your jaw, drop your shoulders away from your ears, and take three slow breaths. When you stop forcing your brain to panic, your memory unlocks naturally.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Trust Your Preparation',
+                            paragraphs: [
+                                'You do not need to remember every line at this exact second—you only need to recognize the right answer when it appears in front of you. Trust the hours you invested, {name}.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '04',
+                    icon: '🕯️',
+                    title: 'Open when you feel exhausted from late-night studying',
+                    sub: 'রাতজাগা ক্লান্তির মুহূর্তে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: I See Your Tired Eyes',
+                            paragraphs: [
+                                'If you are reading this late at night with heavy eyes and an aching back, please pause for a moment. I see how hard you have been pushing yourself, {name}, and I wish I could reach through this screen and hand you a warm cup of tea.',
+                                'তোমার এই রাতজাগা পরিশ্রমগুলো কখনোই বৃথা যাবে না। কিন্তু মনে রেখো, তোমার শরীর ও মনের যত্ন নেওয়াটাও এই প্রস্তুতিরই অংশ।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Rest Is Productive',
+                            paragraphs: [
+                                'Closing your book thirty minutes early so your brain can consolidate everything you studied is not laziness—it is wisdom. Give yourself permission to rest without carrying an ounce of guilt.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: A Gentle Hug in Words',
+                            paragraphs: [
+                                'Wrap yourself in something cozy, drink some water, and know how deeply admired you are for every quiet hour you put into your dream.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '05',
+                    icon: '🦋',
+                    title: 'Open when you start doubting yourself',
+                    sub: 'যখন নিজের ওপর সন্দেহ জাগবে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Borrow My Belief in You',
+                            paragraphs: [
+                                'Whenever the voice of self-doubt whispers that you are not ready enough or smart enough, silence it and borrow my eyes for a minute, {name}. I have seen your discipline, your sharp mind, and your refusal to quit when things got tough.',
+                                'তুমি নিজের যোগ্যতাকে যতটা ছোট করে দেখছো, বাস্তবে তুমি তার চেয়েও অনেক বেশি শক্তিশালী ও প্রস্তুত।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Proof From Your Past',
+                            paragraphs: [
+                                'Think about every tough chapter, every difficult mock exam, and every overwhelming day you have already survived to get here. You have a 100% track record of making it through hard days—and this week will be no different.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Built For This Coat',
+                            paragraphs: [
+                                'The white coat isn’t meant for someone who never feels nervous—it is meant for someone with the courage to keep going anyway. That person is you.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '06',
+                    icon: '🤍',
+                    title: 'Open when you miss me while studying',
+                    sub: 'পড়তে পড়তে আমাকে মনে পড়লে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Right Beside Your Desk',
+                            paragraphs: [
+                                'Even when we cannot talk for hours because you are buried in books, please know that my thoughts never drift far from you, {name}. Whenever you look up from your desk and feel a quiet ache of missing me, imagine me sitting right beside you, smiling softly and cheering you on.',
+                                'দূরত্ব বা ব্যস্ততা আমাদের অনুভূতিকে এক চুলও কমাতে পারে না—বরং তোমাকে আরও বেশি ভালোবাসতে শেখায়।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Counting Down to Our Time',
+                            paragraphs: [
+                                'Every page you finish brings us one step closer to the moment when all these books are put away and we finally get our long, unhurried afternoons back. Hold on just a little longer, sweetheart.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Send Me a Tiny Signal',
+                            paragraphs: [
+                                'Whenever you take a quick water break, drop me even a single heart emoji—no long message needed. Just knowing you paused to breathe will make my whole day brighter.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '07',
+                    icon: '💗',
+                    title: 'Open when you feel like I don’t love you anymore',
+                    sub: 'যখন মনে হবে আমি আর আগের মতো ভালোবাসি না • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Read This Slowly, My Love',
+                            paragraphs: [
+                                'Stop right there and let me hold your heart steady for a moment, {name}. Exam stress has a cruel way of making your mind overthink silence, busy schedules, or quiet days—whispering fears that simply aren’t true. Let me say this as clearly as I possibly can: my love for you has never faded, not even for a second.',
+                                'যদি কখনো আমার ব্যস্ততা বা নীরবতায় তোমার মনে সামান্যতম সংশয়ও জন্মায়, তবে জেনে রেখো—আমি তোমাকে আগের চেয়েও অনেক বেশি গভীরভাবে ভালোবাসি ও শ্রদ্ধা করি।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Why I Give You Space to Shine',
+                            paragraphs: [
+                                'Sometimes I stay quiet or step back during your study hours not because I care less, but because I love your dream enough not to distract you from it. Loving you right now means protecting your focus, praying for your peace, and waiting patiently until your big day is done.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: My Unchanging Promise',
+                            paragraphs: [
+                                'On your loudest days and your quietest nights, when you feel confident and when you feel fragile—you are deeply, fiercely, and unconditionally loved by me, {name}. Never doubt your place in my heart.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '08',
+                    icon: '💌',
+                    title: 'Open when you want to get a love letter',
+                    sub: 'যখন একটি ভালোবাসার চিঠি পেতে ইচ্ছে করবে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Everything I Adore About You',
+                            paragraphs: [
+                                'My dearest {name}, if I had to write down every reason I adore you, we would run out of paper long before I finished. I love the gentleness in your voice, the sincerity in your eyes when you care about someone, and the quiet grace with which you carry yourself through every storm.',
+                                'তুমি আমার জীবনের সেই স্নিগ্ধ আলো, যে কোনো কোলাহল ছাড়াই চারপাশটাকে সুন্দর ও শান্ত করে দেয়।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: My Favorite Person',
+                            paragraphs: [
+                                'Even when you are stressed, messy-haired from studying, and surrounded by highlighters and notes, you are still the most captivating person in my world. Watching you chase something meaningful with such dedication only makes me fall for you harder.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Forever Your Safe Harbor',
+                            paragraphs: [
+                                'Wherever life takes us after this exam, I want to be the person who celebrates your victories, holds your hand on hard days, and writes you love letters even when we are old and gray. Always yours, {name}.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '09',
+                    icon: '🌫️',
+                    title: 'Open when you feel detached from everything',
+                    sub: 'যখন সবকিছু থেকে নিজেকে বিচ্ছিন্ন মনে হবে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Coming Back Gently to Ground',
+                            paragraphs: [
+                                'When you have been locked inside the same routine for weeks, it is completely normal to feel numb, foggy, or disconnected from the world around you, {name}. You don’t have to force yourself to feel cheerful right this second—just let yourself be human.',
+                                'সবকিছু থেকে বিচ্ছিন্ন মনে হলে নিজেকে দোষ দিও না। এই অনুভূতিটা শুধুই দীর্ঘদিনের মানসিক ক্লান্তির একটি সংকেত।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Five Gentle Senses',
+                            paragraphs: [
+                                'Look away from your screen and notice five simple things right around you: the texture of your sleeve, the coolness of a glass of water, the soft light in your room, the sound of your own breathing. You are safe, you are here, and this heavy fog will pass.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Connected to Someone Who Cares',
+                            paragraphs: [
+                                'Even when you feel disconnected from everything else, there is still an unbroken thread of care connecting my heart to yours. Take your time coming back—there is no rush.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '10',
+                    icon: '🌟',
+                    title: 'Open when you want appreciation',
+                    sub: 'যখন নিজের কাজের স্বীকৃতি ও প্রশংসা শুনতে ইচ্ছে করবে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Look at What You Have Built',
+                            paragraphs: [
+                                'Let me tell you what nobody says loudly enough, {name}: I am in awe of your work ethic. While others talk about dreams, you actually sat down day after day, mastered difficult concepts, pushed through exhaustion, and kept showing up.',
+                                'তোমার এই নিষ্ঠা, ধৈর্য এবং আত্মত্যাগ সত্যিই অসাধারণ। তুমি যে পরিশ্রম করেছো, তার জন্য তুমি সর্বোচ্চ প্রশংসা ও সম্মানের যোগ্য।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Proud of Who You Are',
+                            paragraphs: [
+                                'I appreciate the kindness you never lose even when you are under immense pressure, the integrity with which you prepare, and the quiet dignity you bring to everything you touch. You make everyone who loves you—especially me—deeply proud.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: You Deserve Every Good Thing',
+                            paragraphs: [
+                                'Never minimize how much effort it took to get where you are today. Stand tall, {name}—you have worked like a champion.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '11',
+                    icon: '🛋️',
+                    title: 'Open when you don’t feel like doing anything',
+                    sub: 'যখন কিচ্ছু করতে ইচ্ছে করবে না • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Zero Guilt for Stillness',
+                            paragraphs: [
+                                'If today is one of those days where your brain refuses to open a single page and you just want to stare at the ceiling, listen to me: that is okay, {name}. You are a human being, not a machine.',
+                                'কিচ্ছু করতে ইচ্ছে না করলে জোর করে নিজেকে কষ্ট দিও না। কখনো কখনো চুপচাপ বসে থাকাটাই মনের সবচেয়ে বড় ওষুধ।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Tiny Micro-Steps Only',
+                            paragraphs: [
+                                'Don’t look at the whole mountain today. Take a 20-minute nap, wash your face, listen to one calming song, and if you feel ready later, just read two easy pages. Even the smallest step counts.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Still Enough on Rest Days',
+                            paragraphs: [
+                                'Your worth does not drop on days when your productivity pauses. Rest your heart, {name}, and begin again only when your energy returns.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '12',
+                    icon: '📚',
+                    title: 'Open when you feel behind on your syllabus',
+                    sub: 'যখন মনে হবে সিলেবাসের অনেক কিছু বাকি • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Nobody Finishes Everything',
+                            paragraphs: [
+                                'Every single medical admission candidate feels like there are still chapters left untouched—even the ones who end up topping the merit list, {name}. Feeling like you haven’t covered 100% is completely normal.',
+                                'যা বাকি আছে তা নিয়ে আফসোস না করে, তুমি যা ইতিমধ্যে পড়েছো সেগুলোকেই শান্ত মাথায় ঝালিয়ে নাও।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Focus on High-Yield Calm',
+                            paragraphs: [
+                                'Master what you already know rather than panicking over what you don’t. Clarity and calmness in the exam hall will earn you far more marks than frantic last-minute rushing.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: More Than Enough',
+                            paragraphs: [
+                                'You already carry a vast ocean of knowledge inside your head. Trust what you have built, {name}.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '13',
+                    icon: '☔',
+                    title: 'Open when the pressure feels too heavy to carry alone',
+                    sub: 'যখন চাপটা একা সামলানো কঠিন মনে হবে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: Let Me Carry Half of It',
+                            paragraphs: [
+                                'You don’t have to pretend to be strong every second, {name}. When expectations, fear, and pressure pile up on your shoulders, set that heavy weight down right here with me.',
+                                'তোমার সব ভয়, ক্লান্তি আর না বলা কথাগুলো আমার কাছে নির্দ্বিধায় রেখে দাও—আমি সবসময় তোমার পাশে আছি।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: Breathe Through the Wave',
+                            paragraphs: [
+                                'Heavy waves of anxiety always crest and then soften. Sit still for two minutes, let your eyes water if they need to, and remember that this intense season has an expiration date—very soon, you will be free.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Always Safe With Me',
+                            paragraphs: [
+                                'No matter how loud the world outside becomes, my heart will always be your quiet, judgment-free shelter.'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '14',
+                    icon: '🌸',
+                    title: 'Open right after you walk out of the exam hall',
+                    sub: 'পরীক্ষা শেষ হওয়ার ঠিক পরপরই • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: You Did It!',
+                            paragraphs: [
+                                'Take the deepest, sweetest breath of relief, {name}—IT IS DONE! You walked into that hall, faced everything you prepared for, and came out the other side with grace and courage.',
+                                'তুমি পেরেছো! এত মাসের অপেক্ষা, চাপ আর পরিশ্রমের পর অবশেষে তুমি পরীক্ষাটা শেষ করে বেরিয়ে এসেছো—এই মুহূর্তে শুধু নিজের জন্য গর্ব অনুভব করো।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: No Post-Mortem Allowed Today',
+                            paragraphs: [
+                                'Do not spend today dissecting every question or comparing answers with anyone. Put the question paper away, eat something delicious, and celebrate the fact that you gave your honest best.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Our Celebration Begins',
+                            paragraphs: [
+                                'I am so proud of you that words barely cover it. Whenever you are ready, our post-exam celebration awaits!'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    num: '15',
+                    icon: '✨',
+                    title: 'Open whenever you need a reminder of who you are',
+                    sub: 'যখন নিজের আসল পরিচয়টা মনে করতে ইচ্ছে করবে • 3 Letters Inside',
+                    letters: [
+                        {
+                            label: 'Letter 1: More Than an Exam Candidate',
+                            paragraphs: [
+                                'Before you were ever an admission student, you were—and still are—a compassionate, brilliant, warm-hearted soul who brings light into people’s lives, {name}.',
+                                'কোনো একটি পরীক্ষা কখনোই তোমার সমগ্র পরিচয় নয়; বরং তোমার সুন্দর মন ও দৃঢ় চরিত্রই তোমার আসল পরিচয়।'
+                            ]
+                        },
+                        {
+                            label: 'Letter 2: A Natural Healer',
+                            paragraphs: [
+                                'People feel comforted around you because you genuinely care. That empathy cannot be taught in any textbook—it is already part of who you are.'
+                            ]
+                        },
+                        {
+                            label: 'Letter 3: Deeply Cherished Always',
+                            paragraphs: [
+                                'Remember who you are: resilient, graceful, worthy of every dream, and endlessly loved.'
+                            ]
+                        }
+                    ]
+                }
+            ];
+
+            const envelopesGrid = document.getElementById('envelopes-grid');
+            const openedSet = new Set();
+            const envelopeCounterText = document.getElementById('envelope-counter-text');
+            const letterModal = document.getElementById('letter-modal');
+            const modalEnvelopeTag = document.getElementById('modal-envelope-tag');
+            const modalEnvelopeHeading = document.getElementById('modal-envelope-heading');
+            const modalLetterTabs = document.getElementById('modal-letter-tabs');
+            const modalSubletterTitle = document.getElementById('modal-subletter-title');
+            const modalLetterBody = document.getElementById('modal-letter-body');
+            const modalNextLetterBtn = document.getElementById('modal-next-letter-btn');
+
+            let activeEnvelopeIndex = 0;
+            let activeSubLetterIndex = 0;
+
+            function renderSubLetter(envIdx, subIdx) {
+                const env = envelopesData[envIdx];
+                if (!env) return;
+                const letter = env.letters[subIdx] || env.letters[0];
+                activeSubLetterIndex = subIdx;
+
+                modalSubletterTitle.textContent = letter.label;
+                modalLetterBody.innerHTML = letter.paragraphs
+                    .map(p => `<p>${p.replace(/\{name\}/g, currentRecipientName)}</p>`)
+                    .join('');
+
+                // Update Tab Styling
+                Array.from(modalLetterTabs.children).forEach((tabBtn, i) => {
+                    if (i === subIdx) {
+                        tabBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-rosePrimary to-roseDeep text-white shadow-sm transition';
+                    } else {
+                        tabBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-roseBlush hover:bg-roseGold/50 text-plumDark border border-roseGold/60 transition';
+                    }
+                });
+            }
+
+            function openEnvelopeModal(envIdx) {
+                const env = envelopesData[envIdx];
+                if (!env) return;
+                activeEnvelopeIndex = envIdx;
+                activeSubLetterIndex = 0;
+
+                // Mark envelope opened
+                openedSet.add(envIdx);
+                const cardEl = envelopesGrid.querySelector(`[data-envelope="${envIdx}"]`);
+                if (cardEl) {
+                    cardEl.classList.add('is-opened');
+                    const statusSpan = cardEl.querySelector('.env-status');
+                    if (statusSpan) {
+                        statusSpan.textContent = 'Opened ✓';
+                        statusSpan.classList.add('text-roseDeep', 'font-semibold');
+                    }
+                }
+                envelopeCounterText.textContent = `Opened: ${openedSet.size} / 15 Envelopes`;
+
+                modalEnvelopeTag.textContent = `Envelope ${env.num} of 15`;
+                modalEnvelopeHeading.textContent = env.title;
+
+                // Build multiple-letter tabs
+                modalLetterTabs.innerHTML = '';
+                env.letters.forEach((ltr, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = `Letter ${idx + 1}`;
+                    btn.addEventListener('click', () => renderSubLetter(envIdx, idx));
+                    modalLetterTabs.appendChild(btn);
+                });
+
+                renderSubLetter(envIdx, 0);
+
+                letterModal.classList.remove('hidden');
+                letterModal.classList.add('flex');
+            }
+
+            // Populate all 15 Envelope Cards
+            envelopesData.forEach((env, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('data-envelope', idx);
+                btn.className = 'envelope-card text-left rounded-2xl p-4 pt-11 flex flex-col justify-between min-h-[155px] group';
+                btn.innerHTML = `
+                    <div class="envelope-flap"></div>
+                    <div class="flex items-center justify-between relative z-10">
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/90 text-roseDeep border border-roseGold">Envelope ${env.num}</span>
+                        <span class="wax-seal-rose w-8 h-8 rounded-full flex items-center justify-center text-xs text-white shadow">${env.icon}</span>
+                    </div>
+                    <div class="mt-3 relative z-10">
+                        <h3 class="font-serif-display text-base font-bold text-plumDark group-hover:text-roseDeep transition-colors leading-snug">
+                            ${env.title}
+                        </h3>
+                        <p class="text-[11px] text-plumSoft mt-1.5 flex items-center justify-between">
+                            <span>${env.sub}</span>
+                            <span class="env-status font-medium">Open →</span>
+                        </p>
+                    </div>
+                `;
+                btn.addEventListener('click', () => openEnvelopeModal(idx));
+                envelopesGrid.appendChild(btn);
+            });
+
+            modalNextLetterBtn.addEventListener('click', () => {
+                const env = envelopesData[activeEnvelopeIndex];
+                if (!env) return;
+                const nextIdx = (activeSubLetterIndex + 1) % env.letters.length;
+                renderSubLetter(activeEnvelopeIndex, nextIdx);
+            });
+
+            function closeLetterModal() {
+                letterModal.classList.add('hidden');
+                letterModal.classList.remove('flex');
+            }
+            document.getElementById('close-letter-modal').addEventListener('click', closeLetterModal);
+            document.getElementById('close-letter-btn-bottom').addEventListener('click', closeLetterModal);
+            letterModal.addEventListener('click', (e) => {
+                if (e.target === letterModal) closeLetterModal();
+            });
+
+            // ---------------------------------------------------------
+            // 8. CHAPTER 5: 10 QUIET STRENGTHS FLIP CARDS
+            // ---------------------------------------------------------
+            const strengthsData = [
+                { icon: '🌿', title: '1. Your Quiet Resilience', desc: 'Without complaining or making a spectacle of your stress, you keep showing up day after day—that quiet endurance sets you apart.' },
+                { icon: '📖', title: '2. Unwavering Discipline', desc: 'Even on mornings when motivation felt low, your commitment to your dream kept you anchored at your desk.' },
+                { icon: '💗', title: '3. A Natural Healer’s Heart', desc: 'Being a great doctor takes more than textbook knowledge—it takes genuine empathy and kindness, which you carry effortlessly.' },
+                { icon: '🕯️', title: '4. Late-Night Focus & Grit', desc: 'While the city sleeps, your quiet hours under the study lamp have been steadily building the future you deserve.' },
+                { icon: '🌊', title: '5. Grace Under Pressure', desc: 'Even when anxiety hits hard, you never lose your warmth, your dignity, or your care for the people around you.' },
+                { icon: '🦋', title: '6. Courage Through Fear', desc: 'Bravery isn’t the absence of nervousness—it is feeling the weight of a big dream and stepping forward anyway.' },
+                { icon: '🔬', title: '7. Sharp & Curious Mind', desc: 'The way you connect concepts, analyze details, and refuse to settle for surface-level answers proves you belong in medicine.' },
+                { icon: '🌸', title: '8. Selfless Dedication', desc: 'Every comfort you sacrificed this year was given for a noble purpose—to wear the white coat and serve others.' },
+                { icon: '☀️', title: '9. Gentle Persistence', desc: 'After every tough mock test or tiring day, you dusted yourself off and tried again with quiet determination.' },
+                { icon: '✨', title: '10. Your Irreplaceable Worth', desc: 'No score or merit list can ever define your value—you are extraordinary simply for who you are, Raima.' }
+            ];
+
+            const strengthCardsGrid = document.getElementById('strength-cards-grid');
+            strengthsData.forEach(item => {
+                const container = document.createElement('div');
+                container.className = 'flip-container cursor-pointer';
+                container.setAttribute('role', 'button');
+                container.setAttribute('tabindex', '0');
+                container.innerHTML = `
+                    <div class="flip-inner">
+                        <div class="flip-front p-6 flex flex-col items-center justify-center text-center space-y-2.5">
+                            <span class="text-3xl">${item.icon}</span>
+                            <h3 class="font-serif-display text-lg sm:text-xl font-bold text-plumDark">${item.title}</h3>
+                            <span class="text-xs text-rosePrimary font-semibold">Tap to flip ↻</span>
+                        </div>
+                        <div class="flip-back p-6 flex flex-col items-center justify-center text-center">
+                            <p class="text-sm sm:text-base leading-relaxed font-medium">
+                                ${item.desc}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                container.addEventListener('click', () => container.classList.toggle('flipped'));
+                container.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        container.classList.toggle('flipped');
+                    }
+                });
+                strengthCardsGrid.appendChild(container);
+            });
+
+            // ---------------------------------------------------------
+            // 9. CHAPTER 6: DOCTOR'S RX PRESCRIPTION CHECKLIST
+            // ---------------------------------------------------------
+            const rxCheckboxes = document.querySelectorAll('.rx-checkbox');
+            const reliefScoreText = document.getElementById('relief-score-text');
+            const reliefMeterBar = document.getElementById('relief-meter-bar');
+            const rxCompletionMsg = document.getElementById('rx-completion-msg');
+
+            function updateReliefScore() {
+                const checkedCount = document.querySelectorAll('.rx-checkbox:checked').length;
+                const total = rxCheckboxes.length;
+                const pct = Math.round((checkedCount / total) * 100);
+
+                reliefMeterBar.style.width = `${pct}%`;
+                reliefScoreText.textContent = `${pct}% Relief`;
+
+                if (checkedCount === total) {
+                    rxCompletionMsg.textContent = `100% Dose Complete! Your mind is refreshed and ready, ${currentRecipientName} 🌸✨`;
+                    launchPetalBurst(18);
+                } else if (checkedCount > 0) {
+                    rxCompletionMsg.textContent = `Wonderful! ${checkedCount} of ${total} doses completed—keep taking gentle care of yourself 💗`;
+                } else {
+                    rxCompletionMsg.textContent = 'Every checkmark brings a little more peace to your mind 🌸';
+                }
+            }
+
+            rxCheckboxes.forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    const parent = e.target.closest('.rx-item');
+                    if (parent) {
+                        if (e.target.checked) {
+                            parent.classList.add('bg-roseBlush/75', 'border-rosePrimary');
+                        } else {
+                            parent.classList.remove('bg-roseBlush/75', 'border-rosePrimary');
+                        }
+                    }
+                    updateReliefScore();
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 10. CHAPTER 7: POCKET COURAGE DECK (26 LARGE NOTES)
+            // ---------------------------------------------------------
+            const pepNotes = [
+                { main: 'তুমি যতটা ভাবছো, তুমি তার চেয়েও অনেক বেশি প্রস্তুত—আর সাদা অ্যাপ্রনটা ঠিক তোমারই অপেক্ষায় আছে।', sub: 'You are already capable of more than you realize.' },
+                { main: 'একটা পরীক্ষা কখনোই তোমার পুরো জীবনের মূল্য নির্ধারণ করতে পারে না; তুমি নিজেই আমার পৃথিবীর সবচেয়ে সুন্দর প্রাপ্তি।', sub: 'No exam room can ever measure your true worth.' },
+                { main: 'Every quiet hour under your study lamp has been building the future doctor you are meant to become.', sub: 'প্রতিটি রাতজাগা পরিশ্রমই তোমার স্বপ্নের ভিত গড়ে দিয়েছে।' },
+                { main: 'You don’t need to be fearless—you only need to take one calm breath and trust the work you put in.', sub: 'ভয় পেলেও এগিয়ে যাওয়ার নামই আসল সাহস।' },
+                { main: 'The apron awaits its owner—and it was tailored for your kindness, your grit, and your grace.', sub: 'সাদা অ্যাপ্রনটা ঠিক তোমার জন্যই অপেক্ষা করছে।' },
+                { main: 'সব কিছু পারফেক্ট হতে হবে না; শুধু তোমার নিজের সৎ চেষ্টাটুকু দিলেই আমি সবচেয়ে বেশি গর্বিত হব।', sub: 'Your honest effort is always more than enough.' },
+                { main: 'One question at a time. One breath at a time. You do not have to carry the whole exam in a single second.', sub: 'এক মুহূর্তে শুধু একটি প্রশ্ন—সব একসাথে ভেবে চাপ নিও না।' },
+                { main: 'Behind every confident doctor in a white coat was once a nervous student who refused to give up.', sub: 'আজকের এই লড়াইটাই আগামীকালের গর্বের গল্প হবে।' },
+                { main: 'তোমার চোখের নিচের ক্লান্তিগুলোই খুব শীঘ্রই সাফল্যের সবচেয়ে উজ্জ্বল হাসিতে বদলে যাবে।', sub: 'Your tired eyes today will shine with pride very soon.' },
+                { main: 'Whenever your heart beats too fast, remember that someone who loves you deeply is praying for your peace.', sub: 'একজন মানুষ নীরবে প্রতি মুহূর্তে তোমার শান্তির জন্য প্রার্থনা করছে।' },
+                { main: 'Your brain knows far more than your anxiety allows you to believe right now. Trust your memory.', sub: 'তোমার মস্তিষ্ক তোমার দুশ্চিন্তার চেয়েও অনেক বেশি স্মৃতি ধরে রেখেছে।' },
+                { main: 'ক্লান্ত লাগলে কিছুক্ষণ চোখ বন্ধ করে বিশ্রাম নেওয়া মানে পিছিয়ে পড়া নয়, বরং পরের ধাপের জন্য শক্তি সঞ্চয় করা।', sub: 'Rest is not quitting—rest is part of winning.' },
+                { main: 'You have survived 100% of your hardest study days. You are stronger than any syllabus.', sub: 'তুমি ইতিমধ্যেই সবচেয়ে কঠিন দিনগুলো জয় করে এসেছো।' },
+                { main: 'মাথা ঠান্ডা রাখো, নিজের ওপর পূর্ণ বিশ্বাস রাখো—তুমি ঠিকই পারবে!', sub: 'Stay calm, steady, and grounded—you have got this.' },
+                { main: 'The gentleness in your heart is what will make you an extraordinary healer one day.', sub: 'তোমার মায়াবী হৃদয়ই তোমাকে একজন অসাধারণ চিকিৎসক বানাবে।' },
+                { main: 'পৃথিবীর সব কোলাহল থেমে গেলে মনে রেখো—আমি সবসময় ছায়ার মতো তোমার হাত ধরে আছি।', sub: 'Lean on my love whenever the weight feels heavy.' },
+                { main: 'Small, steady steps lead to extraordinary destinations. Honor every bit of progress you made.', sub: 'অল্প অল্প করে এগোলেই বিশাল পথ পাড়ি দেওয়া যায়।' },
+                { main: 'Do not compare your behind-the-scenes struggle with anyone else’s highlight reel.', sub: 'কারো সাথে নিজের তুলনা করো না—তোমার পথটা একান্তই তোমার।' },
+                { main: 'তোমার হাসিটা কখনো হারিয়ে যেতে দিও না; সব কঠিন সময় ঠিক কেটে যাবে।', sub: 'Keep smiling softly—brighter, lighter days are right ahead.' },
+                { main: 'Even on days when you feel ordinary, you are extraordinary to the person who loves you.', sub: 'আমার চোখে তুমি সবসময়ই অনন্য ও অমূল্য।' },
+                { main: 'Walk into that hall like someone who earned her seat at the table—because you did.', sub: 'নিজের যোগ্যতার ওপর পূর্ণ আত্মবিশ্বাস নিয়ে হলে প্রবেশ করো।' },
+                { main: 'প্রতিটি রাতজাগা অধ্যায় এবং নীরব ত্যাগের জন্য আমি তোমার প্রতি গভীরভাবে কৃতজ্ঞ ও গর্বিত।', sub: 'I am endlessly proud of your silent sacrifices.' },
+                { main: 'Let go of what you cannot control, and pour your calm focus into what is right in front of you.', sub: 'যা তোমার নিয়ন্ত্রণে নেই তা ছেড়ে দাও, বর্তমান মুহূর্তটুকুতে মন দাও।' },
+                { main: 'You are not alone in this—my heart is cheering louder for you than anyone else in the world.', sub: 'পুরো পৃথিবীর চেয়েও জোরে আমি তোমার জন্য চিয়ার করছি।' },
+                { main: 'Very soon, "Future Doctor" will simply become "Doctor"—and I can’t wait to celebrate you.', sub: 'খুব শীঘ্রই তোমার নামের আগে ডাক্তার উপাধি যুক্ত হবে।' },
+                { main: 'জয় তোমারই হবে, আর প্রতিটি পদক্ষেপে আমি তোমার পাশে থাকব—আজ এবং চিরকাল।', sub: 'Always in your corner, today and forever.' }
+            ];
+
+            const pepTalkText = document.getElementById('pep-talk-text');
+            const pepTalkSub = document.getElementById('pep-talk-sub');
+            const pepTalkCounter = document.getElementById('pep-talk-counter');
+            let pepIdx = 0;
+
+            function showPepNote(idx) {
+                pepIdx = (idx + pepNotes.length) % pepNotes.length;
+                const note = pepNotes[pepIdx];
+                pepTalkText.classList.remove('animate-soft-fade');
+                void pepTalkText.offsetWidth;
+                pepTalkText.textContent = note.main;
+                pepTalkSub.textContent = note.sub;
+                pepTalkText.classList.add('animate-soft-fade');
+                pepTalkCounter.textContent = `Note ${pepIdx + 1} of ${pepNotes.length}`;
+            }
+
+            document.getElementById('pep-prev-btn').addEventListener('click', () => showPepNote(pepIdx - 1));
+            document.getElementById('pep-next-btn').addEventListener('click', () => showPepNote(pepIdx + 1));
+            document.getElementById('pep-random-btn').addEventListener('click', () => {
+                let next = Math.floor(Math.random() * pepNotes.length);
+                if (next === pepIdx) next = (pepIdx + 1) % pepNotes.length;
+                showPepNote(next);
+            });
+
+            // ---------------------------------------------------------
+            // 11. CHAPTER 8: DREAMS AFTER THE EXAM BUCKET LIST
+            // ---------------------------------------------------------
+            const bucketItems = document.querySelectorAll('.bucket-item');
+            const bucketStatusText = document.getElementById('bucket-status-text');
+
+            bucketItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const isSelected = item.classList.toggle('is-selected');
+                    const heart = item.querySelector('.bucket-heart');
+                    if (isSelected) {
+                        item.classList.remove('bg-white/90', 'border-roseGold/65');
+                        item.classList.add('bg-roseBlush', 'border-rosePrimary', 'shadow-sm');
+                        if (heart) {
+                            heart.textContent = '💗';
+                            heart.classList.add('scale-125');
+                        }
+                    } else {
+                        item.classList.add('bg-white/90', 'border-roseGold/65');
+                        item.classList.remove('bg-roseBlush', 'border-rosePrimary', 'shadow-sm');
+                        if (heart) {
+                            heart.textContent = '🤍';
+                            heart.classList.remove('scale-125');
+                        }
+                    }
+
+                    const selectedCount = document.querySelectorAll('.bucket-item.is-selected').length;
+                    bucketStatusText.textContent = `Tap your favorite post-exam dreams (${selectedCount} / 8 selected)`;
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 12. CHAPTER 9: LOCKED FINALE & CELEBRATION VOUCHER
+            // ---------------------------------------------------------
+            const lockedFinaleCard = document.getElementById('locked-finale-card');
+            const unlockedFinaleCard = document.getElementById('unlocked-finale-card');
+            const acceptPromiseBtn = document.getElementById('accept-promise-btn');
+
+            function launchPetalBurst(count = 26) {
+                const symbols = ['🌸', '💗', '✨', '🌷', '🩺', '💌'];
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'floating-celebration text-xl sm:text-2xl';
+                    el.textContent = symbols[i % symbols.length];
+                    el.style.left = `${6 + Math.random() * 88}vw`;
+                    el.style.bottom = `${10 + Math.random() * 25}vh`;
+                    el.style.animationDelay = `${Math.random() * 0.6}s`;
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 3600);
+                }
+            }
+
+            function unlockFinale() {
+                lockedFinaleCard.classList.add('hidden');
+                unlockedFinaleCard.classList.remove('hidden');
+                unlockedFinaleCard.classList.add('animate-soft-fade');
+                launchPetalBurst(28);
+            }
+
+            lockedFinaleCard.addEventListener('click', unlockFinale);
+            lockedFinaleCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    unlockFinale();
+                }
+            });
+
+            acceptPromiseBtn.addEventListener('click', () => {
+                acceptPromiseBtn.innerHTML = '<span>Celebration Voucher Claimed 💗✨</span>';
+                acceptPromiseBtn.classList.remove('from-rosePrimary', 'to-roseDeep');
+                acceptPromiseBtn.classList.add('bg-plumDark');
+                launchPetalBurst(32);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeLetterModal();
+                    closeNameModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
